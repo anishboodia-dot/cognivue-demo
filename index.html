@@ -1,0 +1,2596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognivue — Group 12</title>
+<meta name="description" content="Interactive demo of Cognivue — a Group 12 Future Learning Concept. An optional AI add-on for Curtin Echo360 iLectures that pauses recorded lectures after each key concept and checks understanding with short, timestamped quizzes, instant feedback, personalised revision and lecturer insights.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='3'%20y='6'%20width='26'%20height='17'%20rx='3'%20fill='none'%20stroke='%23818899'%20stroke-width='2'/%3E%3Crect%20x='8'%20y='25'%20width='16'%20height='2.5'%20rx='1.25'%20fill='%23818899'/%3E%3Crect%20x='11.5'%20y='10'%20width='9'%20height='9'%20rx='1.5'%20transform='rotate(45%2016%2014.5)'%20fill='%23eda100'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   Cognivue — Group 12 Future Learning Concept
+   Token system: light/dark themes via custom properties.
+   ============================================================ */
+:root{
+  --page:#f3f4f7;
+  --surface:#ffffff;
+  --surface-2:#eceef3;
+  --chart-surface:#fcfcfd;
+  --ink:#171c28;
+  --ink-2:#4c5468;
+  --muted:#6c7386;
+  --hairline:rgba(23,28,40,.12);
+  --hairline-soft:rgba(23,28,40,.07);
+  --brand:#d6006e;
+  --brand-ink:#b00059;
+  --brand-soft:rgba(214,0,110,.10);
+  --gold:#eda100;
+  --gold-ink:#8f6300;
+  --gold-soft:rgba(237,161,0,.14);
+  --blue:#2368c2;
+  --blue-soft:rgba(42,120,214,.12);
+  --good:#0ca30c;
+  --good-ink:#006300;
+  --good-soft:rgba(12,163,12,.12);
+  --bad:#d03b3b;
+  --bad-ink:#a92f2f;
+  --bad-soft:rgba(208,59,59,.10);
+  --grid:#e3e2dc;
+  --shadow:0 1px 2px rgba(23,28,40,.06),0 8px 28px rgba(23,28,40,.08);
+  --stage:#0b0e15;
+  --stage-2:#141926;
+  --stage-ink:#eef0f6;
+  --stage-muted:#8d94a8;
+  --radius:12px;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  --display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --page:#10131c;
+    --surface:#181d2a;
+    --surface-2:#1f2534;
+    --chart-surface:#1b202d;
+    --ink:#e9ecf3;
+    --ink-2:#b3bac9;
+    --muted:#828a9c;
+    --hairline:rgba(233,236,243,.14);
+    --hairline-soft:rgba(233,236,243,.07);
+    --brand:#f0338d;
+    --brand-ink:#ff77b8;
+    --brand-soft:rgba(240,51,141,.16);
+    --gold:#f0b23c;
+    --gold-ink:#f0b23c;
+    --gold-soft:rgba(240,178,60,.14);
+    --blue:#3987e5;
+    --blue-soft:rgba(57,135,229,.16);
+    --good:#0ca30c;
+    --good-ink:#3fbf3f;
+    --good-soft:rgba(12,163,12,.16);
+    --bad:#e05656;
+    --bad-ink:#e57373;
+    --bad-soft:rgba(224,86,86,.13);
+    --grid:#2c2c31;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="light"]{
+  --page:#f3f4f7; --surface:#ffffff; --surface-2:#eceef3; --chart-surface:#fcfcfd;
+  --ink:#171c28; --ink-2:#4c5468; --muted:#6c7386;
+  --hairline:rgba(23,28,40,.12); --hairline-soft:rgba(23,28,40,.07);
+  --brand:#d6006e; --brand-ink:#b00059; --brand-soft:rgba(214,0,110,.10);
+  --gold:#eda100; --gold-ink:#8f6300; --gold-soft:rgba(237,161,0,.14);
+  --blue:#2368c2; --blue-soft:rgba(42,120,214,.12);
+  --good:#0ca30c; --good-ink:#006300; --good-soft:rgba(12,163,12,.12);
+  --bad:#d03b3b; --bad-ink:#a92f2f; --bad-soft:rgba(208,59,59,.10);
+  --grid:#e3e2dc; --shadow:0 1px 2px rgba(23,28,40,.06),0 8px 28px rgba(23,28,40,.08);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --page:#10131c; --surface:#181d2a; --surface-2:#1f2534; --chart-surface:#1b202d;
+  --ink:#e9ecf3; --ink-2:#b3bac9; --muted:#828a9c;
+  --hairline:rgba(233,236,243,.14); --hairline-soft:rgba(233,236,243,.07);
+  --brand:#f0338d; --brand-ink:#ff77b8; --brand-soft:rgba(240,51,141,.16);
+  --gold:#f0b23c; --gold-ink:#f0b23c; --gold-soft:rgba(240,178,60,.14);
+  --blue:#3987e5; --blue-soft:rgba(57,135,229,.16);
+  --good:#0ca30c; --good-ink:#3fbf3f; --good-soft:rgba(12,163,12,.16);
+  --bad:#e05656; --bad-ink:#e57373; --bad-soft:rgba(224,86,86,.13);
+  --grid:#2c2c31; --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html,body{height:100%}
+body{
+  background:var(--page);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,canvas{max-width:100%}
+a{color:var(--brand)}
+button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit;background:none;border:none}
+input,textarea{font-family:inherit;font-size:inherit;color:var(--ink)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+
+/* ---------- app shell (EchoVideo-style chrome) ---------- */
+#app{min-height:100%;display:flex;flex-direction:column}
+.echo-header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--hairline)}
+.echo-row{display:flex;align-items:center;gap:12px;padding:9px 20px;border-bottom:1px solid var(--hairline-soft)}
+.echo-logo{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;line-height:1}
+.echo-logo b{color:var(--brand)}
+.echo-back{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hairline);
+  border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;
+}
+.echo-back:hover{background:var(--surface-2)}
+.echo-crumb{flex:1;min-width:0;font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.echo-sq{
+  width:28px;height:28px;flex:none;border-radius:6px;
+  background:linear-gradient(180deg,#f7b500,#eda100);
+  display:grid;place-items:center;color:#fff;font-size:11px;
+}
+@media (max-width:860px){.echo-crumb,.echo-sq{display:none}.echo-row{flex-wrap:wrap}}
+.class-strip{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--brand);color:#fff;
+  font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;margin-bottom:14px;
+}
+.class-strip .sq{
+  width:16px;height:16px;border-radius:3px;background:#f7b500;flex:none;
+  display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800;
+}
+.class-strip .dim{opacity:.85;font-weight:500}
+.badge-ai{
+  font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--gold-ink);background:var(--gold-soft);
+  border:1px solid var(--gold);border-radius:99px;padding:2px 8px;white-space:nowrap;
+}
+.tabs{display:flex;gap:22px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.tab{
+  padding:10px 2px 8px;border-radius:0;font-size:12px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);
+  border-bottom:3px solid transparent;white-space:nowrap;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+.pill-points{
+  display:flex;align-items:center;gap:7px;font-family:var(--mono);font-variant-numeric:tabular-nums;
+  font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;
+  background:var(--surface-2);border:1px solid var(--hairline);
+}
+.pill-points .dot{width:9px;height:9px;background:var(--gold);border-radius:2px;transform:rotate(45deg);flex:none}
+.iconbtn{
+  width:34px;height:34px;display:grid;place-items:center;border-radius:8px;
+  border:1px solid var(--hairline);background:var(--surface);color:var(--ink-2);font-size:15px;
+}
+.iconbtn:hover{background:var(--surface-2)}
+
+main{flex:1;width:100%;max-width:1460px;margin:0 auto;padding:22px 20px 60px}
+/* short screens (most projectors/laptops): keep the player above the fold */
+@media (max-height:860px){main{max-width:1180px}}
+.view[hidden]{display:none}
+.eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink);
+}
+.view-head{margin:4px 0 18px}
+.view-head h1{font-size:26px;margin-top:4px}
+.view-head p{color:var(--ink-2);max-width:64ch;margin-top:6px}
+
+.card{
+  background:var(--surface);border:1px solid var(--hairline);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
+}
+.card h3{font-size:15px;margin-bottom:10px}
+.note-demo{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--surface);border:1px solid var(--hairline);
+  border-left:3px solid var(--gold);
+  border-radius:10px;padding:10px 14px;margin-bottom:16px;
+  color:var(--ink);font-size:13.5px;
+}
+.note-demo b{white-space:nowrap}
+.note-demo .note-close{
+  margin-left:auto;flex:none;width:24px;height:24px;border-radius:6px;
+  color:var(--muted);font-size:13px;display:grid;place-items:center;
+}
+.note-demo .note-close:hover{background:var(--surface-2);color:var(--ink)}
+/* short laptop / projector screens: tighten vertical rhythm so the player fits above the fold */
+@media (max-height:820px){
+  main{padding-top:8px}
+  .note-demo{padding:7px 12px;margin-bottom:8px;font-size:12.5px}
+  .class-strip{margin-bottom:6px;padding:6px 12px}
+  .vid-select{margin-bottom:6px}
+}
+
+/* ---------- lecture player ---------- */
+.player-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(260px,1fr);gap:18px;align-items:start}
+@media (max-width:920px){.player-grid{grid-template-columns:1fr}}
+
+.stage-wrap{background:var(--stage);border-radius:var(--radius);overflow:hidden;border:1px solid var(--hairline);box-shadow:var(--shadow)}
+.stage-top{
+  display:flex;align-items:center;gap:14px;padding:8px 14px;
+  background:#0a0a0d;color:var(--stage-muted);font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.stage-top .vid-label{color:var(--stage-ink);font-size:12.5px;font-weight:600;padding:2px 4px;border-radius:6px}
+.stage-top .vid-label:hover{background:rgba(255,255,255,.08)}
+.stage-top .vid-label.dim{color:var(--stage-muted)}
+.stage-top .expand{
+  margin:0 auto;color:var(--stage-muted);display:grid;place-items:center;
+  width:26px;height:24px;border-radius:6px;
+}
+.stage-top .expand:hover{background:rgba(255,255,255,.08);color:var(--stage-ink)}
+/* full-screen player: stage grows to fill, quiz modal renders inside the video */
+.stage-wrap:fullscreen{border-radius:0;border:none;display:flex;flex-direction:column;background:var(--stage)}
+.stage-wrap:fullscreen .stage{flex:1;aspect-ratio:auto;min-height:0}
+.stage-wrap:fullscreen .slide h2{font-size:clamp(19px,3.4vw,54px)}
+.stage-wrap:fullscreen .slide.title-slide h2{font-size:clamp(24px,4.6vw,72px)}
+.stage-wrap:fullscreen .slide li{font-size:clamp(12.5px,1.8vw,26px)}
+.stage-wrap:fullscreen .slide .formula{font-size:clamp(13px,2vw,30px)}
+.stage-wrap:fullscreen .captions{font-size:clamp(12px,1.6vw,22px)}
+.stage-wrap:-webkit-full-screen{border-radius:0;border:none;display:flex;flex-direction:column;background:var(--stage)}
+.stage-wrap:-webkit-full-screen .stage{flex:1;aspect-ratio:auto;min-height:0}
+.stage-top .rec{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.stage-top .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#e05656;display:inline-block}
+
+.stage{position:relative;aspect-ratio:16/9;min-height:280px;color:var(--stage-ink);overflow:hidden}
+.slide{position:absolute;inset:0;padding:5% 6%;display:flex;flex-direction:column;gap:2.5%}
+.slide .s-eyebrow{font-size:clamp(10px,1.4vw,13px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.slide h2{font-size:clamp(19px,3.2vw,34px);font-weight:750;letter-spacing:-.015em;max-width:22ch}
+.slide ul{list-style:none;margin-top:1%;display:flex;flex-direction:column;gap:2.2%}
+.slide li{
+  font-size:clamp(12.5px,1.75vw,18px);color:#c7ccdb;padding-left:22px;position:relative;max-width:58ch;
+}
+.slide li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:1px}
+.slide li b,.slide li em{color:var(--stage-ink);font-style:normal}
+.slide .formula{
+  font-family:var(--mono);font-size:clamp(13px,2vw,20px);color:var(--stage-ink);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  border-radius:8px;padding:8px 14px;align-self:flex-start;margin-top:1.5%;
+}
+.slide.title-slide{justify-content:center;align-items:flex-start}
+.slide.title-slide h2{font-size:clamp(24px,4.4vw,46px)}
+.slide.title-slide .sub{color:var(--stage-muted);font-size:clamp(12px,1.7vw,17px);margin-top:1%}
+#arc-canvas{position:absolute;right:3%;bottom:9%;width:38%;max-width:380px;pointer-events:none;opacity:.95}
+.captions{
+  position:absolute;left:50%;bottom:4%;transform:translateX(-50%);
+  max-width:86%;padding:6px 14px;border-radius:8px;
+  background:rgba(5,7,12,.78);color:#f2f4f9;font-size:clamp(12px,1.6vw,15.5px);
+  text-align:center;
+}
+.captions[hidden]{display:none}
+.ai-status{
+  position:absolute;top:3.5%;right:3%;z-index:5;display:flex;align-items:center;gap:7px;
+  background:rgba(5,7,12,.72);border:1px solid var(--gold);border-radius:99px;
+  padding:4px 11px;font-size:11.5px;font-weight:600;color:#f2f4f9;max-width:70%;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.ai-status .dot{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);border-radius:1px;flex:none}
+.ai-status.found{background:var(--gold);border-color:var(--gold);color:#151000}
+.ai-status.found .dot{background:#151000}
+@keyframes aipulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ai-status.scanning .dot{animation:aipulse 1.6s infinite}
+.stage .paused-veil{
+  position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,7,12,.45);
+}
+.paused-veil button{
+  width:76px;height:76px;border-radius:50%;background:var(--brand);color:#fff;
+  font-size:30px;display:grid;place-items:center;box-shadow:0 6px 30px rgba(0,0,0,.45);
+}
+.paused-veil button:hover{transform:scale(1.05)}
+
+/* controls */
+.controls{background:#0a0a0d;padding:10px 14px 12px;color:var(--stage-ink)}
+.cbtn.addon{border:1px solid var(--gold);background:rgba(237,161,0,.10)}
+.cbtn.addon:hover{background:rgba(237,161,0,.22)}
+.scrubber{position:relative;height:22px;cursor:pointer;touch-action:none}
+.scrub-track{position:absolute;left:0;right:0;top:9px;height:5px;border-radius:99px;background:rgba(255,255,255,.16)}
+.scrub-fill{position:absolute;left:0;top:9px;height:5px;border-radius:99px;background:var(--brand);pointer-events:none}
+.scrub-head{
+  position:absolute;top:4.5px;width:14px;height:14px;border-radius:50%;background:#fff;
+  transform:translateX(-50%);pointer-events:none;box-shadow:0 1px 5px rgba(0,0,0,.5);
+}
+.cp-marker{
+  position:absolute;top:6px;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);
+  border-radius:2px;background:var(--gold);border:1.5px solid #0b0e15;cursor:pointer;z-index:2;
+}
+.cp-marker.done{background:var(--good)}
+.cp-marker.wrong{background:#e05656}
+.cp-marker.skip{background:#69707f}
+.cp-marker.na{background:#232936;border-color:#69707f}
+.ctrl-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ctrl-row .time{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--stage-muted)}
+.cbtn{
+  height:32px;min-width:32px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;
+  justify-content:center;background:rgba(255,255,255,.08);color:var(--stage-ink);font-size:13px;font-weight:600;
+}
+.cbtn:hover{background:rgba(255,255,255,.16)}
+.cbtn[aria-pressed="true"]{background:var(--brand);color:#fff}
+.cbtn.play{width:40px;font-size:15px}
+.ctrl-row .grow{flex:1}
+
+/* rail */
+.rail{display:flex;flex-direction:column;gap:14px}
+.rail .lecture-meta .t{font-weight:700;font-size:15px}
+.rail .lecture-meta .m{color:var(--muted);font-size:12.5px;margin-top:2px}
+.rail-progress{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+.rail-progress .bar{flex:1;height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.rail-progress .bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.rail-stats{display:flex;gap:8px;margin-top:12px}
+.rail-stats>div{flex:1;background:var(--surface-2);border-radius:8px;padding:7px 10px}
+.rail-stats span{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.rail-stats b{font-size:15px;font-family:var(--display);font-variant-numeric:tabular-nums}
+.cp-list{display:flex;flex-direction:column}
+.cp-item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
+  padding:10px 4px;border-bottom:1px solid var(--hairline-soft);
+}
+.cp-item:last-child{border-bottom:none}
+.cp-item .ts{
+  font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;color:var(--brand-ink);
+  background:var(--brand-soft);padding:2px 7px;border-radius:6px;cursor:pointer;border:1px solid transparent;
+}
+.cp-item .ts:hover{border-color:var(--brand)}
+.cp-item .nm{font-size:13.5px;font-weight:600;line-height:1.3}
+.cp-item .st{font-size:11px;color:var(--muted)}
+.chip{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;
+}
+.chip.pending{background:var(--surface-2);color:var(--ink-2)}
+.chip.correct{background:var(--good-soft);color:var(--good-ink)}
+.chip.wrong{background:var(--bad-soft);color:var(--bad-ink)}
+.chip.skipped{background:var(--surface-2);color:var(--muted)}
+.chip.now{background:var(--brand-soft);color:var(--brand-ink);border:1px solid var(--brand)}
+.chip.ready{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue)}
+.cp-item .retry{font-size:11.5px;color:var(--blue);font-weight:600;padding:2px 4px}
+
+/* ---------- checkpoint modal ---------- */
+.modal-veil{
+  position:fixed;inset:0;z-index:80;background:rgba(9,11,18,.55);
+  display:grid;place-items:center;padding:18px;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.modal{
+  width:min(660px,100%);max-height:min(86vh,760px);overflow:auto;
+  background:var(--surface);border:1px solid var(--hairline);border-radius:16px;
+  box-shadow:0 24px 80px rgba(0,0,0,.4);padding:22px;
+}
+.modal .m-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.modal .m-head .diamond{width:14px;height:14px;background:var(--gold);transform:rotate(45deg);border-radius:2px;margin-top:4px;flex:none}
+.modal .m-kind{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink)}
+.modal h2{font-size:19px;margin:2px 0 2px}
+.modal .m-ts{
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto;white-space:nowrap;
+}
+.modal .prompt{font-size:15.5px;margin:12px 0 14px;max-width:60ch}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  text-align:left;padding:11px 14px;border-radius:10px;border:1.5px solid var(--hairline);
+  background:var(--surface);font-size:14.5px;display:flex;gap:10px;align-items:baseline;
+}
+.opt:hover{border-color:var(--brand)}
+.opt .k{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.opt.reveal-right{border-color:var(--good);background:var(--good-soft)}
+.opt.reveal-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.answer-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.answer-row input[type="text"]{
+  flex:1;min-width:180px;padding:10px 13px;border-radius:10px;border:1.5px solid var(--hairline);
+  background:var(--surface);font-size:15px;
+}
+.answer-row input:focus{border-color:var(--brand);outline:none}
+textarea.short{
+  width:100%;min-height:84px;padding:10px 13px;border-radius:10px;border:1.5px solid var(--hairline);
+  background:var(--surface);resize:vertical;font-size:14.5px;line-height:1.5;
+}
+textarea.short:focus{border-color:var(--brand);outline:none}
+.unit-hint{font-size:12.5px;color:var(--muted)}
+.m-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.btn{
+  padding:9px 18px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid transparent;
+}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{border-color:var(--hairline);color:var(--ink-2)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.quiet{color:var(--muted);font-weight:600;font-size:13px}
+.btn.mini{padding:5px 12px;font-size:12.5px;font-weight:600}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.card-head h3{margin-bottom:0}
+.m-outcome{font-size:12.5px;color:var(--muted);margin-top:2px;max-width:56ch}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.m-foot{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* feedback */
+.verdict{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;margin:10px 0 12px;font-weight:700}
+.verdict.ok{background:var(--good-soft);color:var(--good-ink)}
+.verdict.no{background:var(--bad-soft);color:var(--bad-ink)}
+.verdict .pts{margin-left:auto;font-family:var(--mono);font-size:13px}
+.fb-block{border:1px solid var(--hairline);border-radius:10px;padding:13px 15px;margin-top:10px}
+.fb-block .lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.fb-block p{font-size:14px;color:var(--ink-2);max-width:62ch}
+.fb-block.note{background:var(--brand-soft);border-color:var(--brand)}
+.fb-block.note .lbl{color:var(--brand-ink)}
+.fb-block.note p{color:var(--ink)}
+.res-links{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.res-links a{font-size:13.5px;text-decoration:none;display:flex;gap:8px;align-items:baseline}
+.res-links a:hover{text-decoration:underline}
+.res-links .tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex:none;width:64px}
+.followup{border:1.5px dashed var(--brand);border-radius:12px;padding:14px;margin-top:14px}
+.followup .lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:6px}
+.followup .prompt{margin:4px 0 10px;font-size:14.5px}
+
+/* ---------- generic grids/tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.tile{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.tile .lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.tile .val{font-family:var(--display);font-size:27px;font-weight:750;letter-spacing:-.01em;margin-top:4px}
+.tile .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.tile .val .u{font-size:14px;color:var(--muted);font-weight:600}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:840px){.grid-2{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* ---------- charts (hand-rolled bars) ---------- */
+.viz{background:var(--chart-surface);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px 10px}
+.viz .viz-title{font-size:13.5px;font-weight:700}
+.viz .viz-sub{font-size:12px;color:var(--muted);margin:2px 0 12px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,150px) 1fr 46px;gap:10px;align-items:center;padding:5px 0}
+.bar-row .rl{font-size:12.5px;color:var(--ink-2);display:flex;gap:7px;align-items:center;line-height:1.25}
+.bar-row .mark-you{font-size:12px;flex:none;width:16px;text-align:center;font-weight:800}
+.mark-you.ok{color:var(--good-ink)} .mark-you.no{color:var(--bad-ink)} .mark-you.na{color:var(--muted);font-weight:600}
+.bar-track{position:relative;height:14px;background:var(--surface-2);border-radius:4px}
+.bar-fill{
+  position:absolute;left:0;top:1px;bottom:1px;background:var(--blue);
+  border-radius:2px 4px 4px 2px;min-width:3px;
+}
+.bar-row .vv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink-2);text-align:right}
+.viz .baseline{border-top:1px solid var(--grid);margin-top:8px;padding-top:7px;font-size:11.5px;color:var(--muted)}
+#tooltip{
+  position:fixed;z-index:99;max-width:260px;background:var(--ink);color:var(--page);
+  font-size:12px;line-height:1.45;padding:8px 11px;border-radius:8px;pointer-events:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;
+}
+
+/* ---------- notes / lists ---------- */
+.note-item{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--hairline-soft)}
+.note-item:last-child{border-bottom:none}
+.note-item .ts{
+  font-family:var(--mono);font-size:11.5px;color:var(--brand-ink);background:var(--brand-soft);
+  align-self:start;padding:3px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent;white-space:nowrap;
+}
+.note-item .ts:hover{border-color:var(--brand)}
+.note-item .tx b{display:block;font-size:13px;margin-bottom:2px}
+.note-item .tx p{font-size:13.5px;color:var(--ink-2);max-width:70ch}
+.empty{color:var(--muted);font-size:13.5px;padding:8px 0}
+
+/* ---------- video (week) selector ---------- */
+.vid-select{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.vid-btn{
+  flex:1;min-width:230px;text-align:left;border:1.5px solid var(--hairline);
+  border-radius:10px;padding:10px 14px;background:var(--surface);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:1px;
+}
+.vid-btn:hover{border-color:var(--brand)}
+.vid-btn[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.vid-btn .wk{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)}
+.vid-btn .tt{font-weight:700;font-size:14px}
+.vid-btn .st{font-size:12px;color:var(--muted)}
+@media (max-height:820px){.vid-btn{padding:7px 12px}.vid-select{margin-bottom:10px}}
+
+/* ---------- recap panels (student + lecturer) ---------- */
+.recap h4{font-size:14px;color:var(--ink);margin:14px 0 5px}
+.recap h4:first-child{margin-top:0}
+.recap>p{font-size:13.5px;color:var(--ink-2);max-width:70ch}
+.recap ul{margin:4px 0 4px 18px;font-size:13.5px;color:var(--ink-2)}
+.recap li{margin:4px 0;max-width:68ch}
+.recap li b{color:var(--ink)}
+.recap .compare{
+  border-left:3px solid var(--blue);background:var(--blue-soft);
+  border-radius:0 8px 8px 0;padding:8px 12px;margin:6px 0;font-size:13.5px;color:var(--ink);
+}
+.recap .all-good{
+  border-left:3px solid var(--good);background:var(--good-soft);
+  border-radius:0 8px 8px 0;padding:8px 12px;margin:6px 0;font-size:13.5px;color:var(--good-ink);font-weight:600;
+}
+
+/* ---------- email preview ---------- */
+.email{border:1px solid var(--hairline);border-radius:12px;overflow:hidden}
+.email .e-head{background:var(--surface-2);padding:12px 16px;font-size:12.5px;border-bottom:1px solid var(--hairline)}
+.email .e-head div{display:flex;gap:8px}
+.email .e-head .k{color:var(--muted);width:52px;flex:none}
+.email .e-head .v{color:var(--ink);font-weight:600}
+.email .e-body{padding:16px;font-size:13.5px;color:var(--ink-2)}
+.email .e-body h4{color:var(--ink);font-size:14px;margin:12px 0 4px}
+.email .e-body h4:first-child{margin-top:0}
+.email .e-body ul{margin:4px 0 4px 18px}
+.email .e-body li{margin:3px 0}
+.email .e-body .sig{margin-top:14px;color:var(--muted);font-size:12.5px}
+.seg{display:inline-flex;border:1px solid var(--hairline);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.seg button{padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand-ink)}
+.seg button+button{border-left:1px solid var(--hairline)}
+
+/* ---------- leaderboard ---------- */
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+@media (max-width:640px){.podium{grid-template-columns:1fr}}
+.pod{
+  background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:16px;text-align:center;box-shadow:var(--shadow);position:relative;
+}
+.pod .medal{font-size:26px}
+.pod .nm{font-weight:700;margin-top:6px}
+.pod .pts{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--brand-ink);font-weight:700;font-size:15px;margin-top:2px}
+.pod.first{border-color:var(--brand);background:linear-gradient(180deg,var(--brand-soft),var(--surface) 70%)}
+.pod .you-flag{position:absolute;top:8px;right:10px}
+.board-table{width:100%;border-collapse:collapse;font-size:14px}
+.board-table th{
+  text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding:8px 10px;border-bottom:1px solid var(--hairline);
+}
+.board-table td{padding:9px 10px;border-bottom:1px solid var(--hairline-soft)}
+.board-table td.num,.board-table th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.board-table tr.you td{background:var(--brand-soft);font-weight:700}
+.board-table tr.you td:first-child{border-radius:8px 0 0 8px}
+.board-table tr.you td:last-child{border-radius:0 8px 8px 0}
+.you-tag{font-size:10px;font-weight:800;letter-spacing:.06em;background:var(--brand);color:#fff;border-radius:99px;padding:2px 7px;margin-left:8px;vertical-align:1px}
+
+/* ---------- misconception list ---------- */
+.mc-item{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--hairline-soft)}
+.mc-item:last-child{border-bottom:none}
+.mc-item .pc{
+  font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700;color:var(--bad-ink);
+  background:var(--bad-soft);border-radius:8px;padding:4px 9px;font-size:13px;align-self:start;white-space:nowrap;
+}
+.mc-item b{font-size:13.5px;display:block}
+.mc-item p{font-size:13px;color:var(--ink-2);max-width:66ch}
+
+footer{
+  border-top:1px solid var(--hairline);padding:16px 20px;text-align:center;
+  color:var(--muted);font-size:12.5px;
+}
+
+/* welcome modal */
+.welcome .mark-big{width:52px;height:52px;margin-bottom:12px}
+.welcome h2{font-size:22px}
+.welcome p{color:var(--ink-2);margin:8px 0 16px;max-width:52ch}
+.welcome label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.welcome input{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--hairline);background:var(--surface);font-size:15px}
+.welcome input:focus{border-color:var(--brand);outline:none}
+
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:120;
+  background:var(--ink);color:var(--page);padding:10px 18px;border-radius:99px;
+  font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);
+  opacity:0;transition:opacity .25s, transform .25s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+
+/* iOS Safari zooms into inputs under 16px — keep quiz typing zoom-free on phones */
+@media (max-width:640px){
+  .answer-row input[type="text"],textarea.short,.welcome input{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="echo-header">
+    <div class="echo-row">
+      <span class="echo-logo">echo<b>video</b></span>
+      <button class="echo-back" id="echo-back" type="button">← Back</button>
+      <span class="echo-crumb" id="echo-crumb">Mechanics - PHYS1001 Mechanics (Semester 2 2026 Bentley Perth Campus - INT[1]) / PHYS1001 Mechanics (2026 Semester 2) 105.413:LT - Week 1</span>
+      <span class="badge-ai" title="The Cognivue browser add-on is active on this simulated recording">◆ Cognivue · AI add-on</span>
+      <div class="pill-points" title="Your checkpoint points"><span class="dot"></span><span id="hud-points">0</span> pts</div>
+      <button class="iconbtn" id="btn-theme" title="Toggle light / dark theme" aria-label="Toggle theme">◐</button>
+      <button class="iconbtn" id="btn-reset" title="Reset demo data" aria-label="Reset demo data">↺</button>
+      <span class="echo-sq" aria-hidden="true">◆</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-view="lecture" aria-selected="true">Lecture</button>
+      <button class="tab" role="tab" data-view="progress" aria-selected="false">My Progress</button>
+      <button class="tab" role="tab" data-view="board" aria-selected="false">Leaderboard</button>
+      <button class="tab" role="tab" data-view="lecturer" aria-selected="false">Lecturer View</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= LECTURE ================= -->
+    <section class="view" id="view-lecture">
+      <div class="note-demo" id="note-demo">
+        <b>Demo note:</b>
+        <span>This page simulates the Cognivue add-on operating within a Curtin EchoVideo-style lecture. Two compressed
+        weekly recordings are included so every checkpoint can be demonstrated. Use <b>2×/4× speed</b>,
+        <b>“Next checkpoint”</b>, or <b>“Finish &amp; view summary”</b> to move through the demo. Checkpoints are optional and can be reviewed later.</span>
+        <button class="note-close" id="note-close" title="Hide this note" aria-label="Hide demo note">✕</button>
+      </div>
+
+      <div class="vid-select" id="vid-select" role="group" aria-label="Choose a weekly recording"></div>
+
+      <div class="class-strip">
+        <span class="sq" aria-hidden="true">C</span>
+        <span>PHYS1001 Mechanics (2026 Semester 2) 105.413:LT</span>
+        <span class="dim" id="strip-sub">· Week 1 — Projectile Motion · Dr Elena Marsh</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="stage-wrap">
+          <div class="stage-top">
+            <button class="vid-label" type="button" title="Slides and screen capture">Video 1 ▾</button>
+            <button class="expand" id="btn-expand" type="button" title="Full screen (F)" aria-label="Toggle full screen"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4.5V1h3.5M9.5 1H13v3.5M13 9.5V13H9.5M4.5 13H1V9.5"/></svg></button>
+            <button class="vid-label dim" id="vid2" type="button" title="Second camera stream — not part of this demo">Video 2 ▾</button>
+            <span class="rec">RECORDED</span>
+          </div>
+          <div class="stage" id="stage">
+            <div class="slide" id="slide"></div>
+            <canvas id="arc-canvas" width="380" height="200" aria-hidden="true"></canvas>
+            <div class="captions" id="captions" hidden></div>
+            <div class="paused-veil" id="veil">
+              <button id="btn-bigplay" aria-label="Play lecture">▶</button>
+            </div>
+            <div class="ai-status" id="ai-status" role="status">
+              <span class="dot" aria-hidden="true"></span><span id="ai-status-text">AI · ready</span>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="scrubber" id="scrubber" role="slider" aria-label="Lecture timeline" aria-valuemin="0" aria-valuemax="450" aria-valuenow="0" tabindex="0">
+              <div class="scrub-track"></div>
+              <div class="scrub-fill" id="scrub-fill"></div>
+              <div id="markers"></div>
+              <div class="scrub-head" id="scrub-head"></div>
+            </div>
+            <div class="ctrl-row">
+              <button class="cbtn play" id="btn-play" aria-label="Play or pause">▶</button>
+              <button class="cbtn" id="btn-rw" title="Back 10 seconds" aria-label="Back 10 seconds">↺ 10</button>
+              <button class="cbtn" id="btn-ff" title="Forward 10 seconds" aria-label="Forward 10 seconds">10 ↻</button>
+              <span class="time"><span id="t-now">0:00</span>/<span id="t-total">7:30</span></span>
+              <div class="grow"></div>
+              <button class="cbtn addon" id="btn-nextcp" title="AI add-on: jump to the next checkpoint">◆ Next checkpoint</button>
+              <button class="cbtn" id="btn-skipend" title="End the current viewing session and open your progress summary. Unanswered checkpoints will remain recorded as not attempted.">Finish &amp; view summary ⏭</button>
+              <button class="cbtn" id="btn-cc" aria-pressed="true" title="Captions" aria-label="Toggle captions">CC</button>
+              <button class="cbtn" id="btn-voice" aria-pressed="false" title="AI narration (text-to-speech)" aria-label="Toggle AI narration — reads captions aloud">🔊</button>
+              <button class="cbtn" id="btn-speed" title="Playback speed" aria-label="Playback speed: 1x">1x</button>
+              <button class="cbtn" id="btn-fs" title="Full screen (F)" aria-label="Toggle full screen" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4.5V1h3.5M9.5 1H13v3.5M13 9.5V13H9.5M4.5 13H1V9.5"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rail">
+          <div class="card lecture-meta">
+            <div class="t" id="rail-title">Week 1 — Projectile Motion</div>
+            <div class="m">AI has scanned this recording’s transcript &amp; slides and placed <b>5 concept checkpoints</b>.</div>
+            <div class="rail-progress">
+              <span id="rail-count">0/5</span>
+              <div class="bar"><i id="rail-bar" style="width:0%"></i></div>
+            </div>
+            <div class="rail-stats">
+              <div><span>Points</span><b id="rs-pts">0</b></div>
+              <div><span>Accuracy</span><b id="rs-acc">—</b></div>
+              <div><span>Streak</span><b id="rs-str">0</b></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Concept checkpoints</h3>
+            <div class="cp-list" id="cp-list"></div>
+          </div>
+          <div class="card" id="rail-tip">
+            <h3>How it works</h3>
+            <p style="font-size:13px;color:var(--ink-2)">When a key concept finishes, the lecture pauses and a short quiz
+            checks your understanding. Answer for points and instant feedback — or skip and keep watching. Every quiz is
+            timestamped so you can jump straight back to the explanation while revising.</p>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px">⌨ Tip: <b>Space</b> plays / pauses · <b>←</b> / <b>→</b> skip 5 seconds · <b>F</b> full screen · <b>Esc</b> skips a quiz.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= PROGRESS ================= -->
+    <section class="view" id="view-progress" hidden>
+      <div class="view-head">
+        <div class="eyebrow">My Progress</div>
+        <h1 id="progress-title" tabindex="-1">Your checkpoint report</h1>
+        <p>Everything below updates live as you complete checkpoints in the lecture. Around Week&nbsp;5 and Week&nbsp;12 the
+        tool emails you a summary just like the previews on this page.</p>
+      </div>
+      <div class="tiles" id="prog-tiles"></div>
+      <div class="grid-2">
+        <div class="stack">
+          <div class="card">
+            <h3>Concept results — you vs the class</h3>
+            <div class="viz" id="viz-progress"></div>
+          </div>
+          <div class="card">
+            <h3>Your recap — what to work on &amp; review</h3>
+            <div class="recap" id="recap-student"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head">
+              <h3>Your checkpoint notes</h3>
+              <button class="btn ghost mini" id="dl-notes" title="Save your auto-generated notes as a text file">⬇ Download .txt</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:6px">Notes you saved from checkpoint “Take Note” cards. Click a timestamp to rewatch that exact moment.</p>
+            <div id="notes-list"></div>
+          </div>
+          <div class="card">
+            <h3>Progress email previews</h3>
+            <div class="seg" role="group" aria-label="Email preview selector">
+              <button id="seg-w5" aria-pressed="true">Week 5 · mid-semester</button>
+              <button id="seg-w12" aria-pressed="false">Week 12 · pre-exam</button>
+            </div>
+            <div id="email-preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEADERBOARD ================= -->
+    <section class="view" id="view-board" hidden>
+      <div class="view-head">
+        <div class="eyebrow">Leaderboard</div>
+        <h1>PHYS1001 — Weeks 1 &amp; 2 checkpoints</h1>
+        <p>Points reward correct answers, improvement on retries and follow-up questions, and optional challenge
+        questions — small speed bonuses apply to correct answers only and never outweigh accuracy. Only the top three
+        publicly display a chosen name; everyone else appears to classmates as “Anonymous student”.</p>
+        <p><b>The leaderboard is optional and displays checkpoint points, not official assessment marks.</b></p>
+      </div>
+      <div class="podium" id="podium"></div>
+      <div class="card">
+        <p id="board-private" style="font-size:12.5px;color:var(--ink-2);margin:0 0 10px"></p>
+        <table class="board-table" id="board-table"></table>
+        <p style="font-size:12px;color:var(--muted);margin-top:10px">Maximum available across both weeks: 2,700 pts
+        (10 checkpoints × 100, speed bonuses up to 50, challenge questions +150).</p>
+      </div>
+    </section>
+
+    <!-- ================= LECTURER ================= -->
+    <section class="view" id="view-lecturer" hidden>
+      <div class="view-head">
+        <div class="eyebrow">Lecturer analytics</div>
+        <h1>What the cohort struggled with</h1>
+        <p>Checkpoint answers are aggregated (anonymously) into a weekly digest so the lecturer knows exactly which
+        concepts to revisit in the next class. Cohort data below is simulated for this demo — your own answers are folded in live.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Choose a week to analyse">
+        <button id="lect-w1" aria-pressed="true">Week 1 · Projectile Motion</button>
+        <button id="lect-w2" aria-pressed="false">Week 2 · Forces &amp; Newton’s Laws</button>
+      </div>
+      <div class="tiles" id="lect-tiles"></div>
+      <div class="grid-2">
+        <div class="stack">
+          <div class="card">
+            <h3>Missed on first attempt, by concept</h3>
+            <div class="viz" id="viz-lecturer"></div>
+          </div>
+          <div class="card">
+            <h3>Cohort recap — what to revisit &amp; review</h3>
+            <div class="recap" id="recap-lect"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>Most common wrong answers</h3>
+            <div id="mc-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Auto-generated weekly digest email</h3>
+              <button class="btn ghost mini" id="dl-digest" title="Save the digest as a text file">⬇ Download .txt</button>
+            </div>
+            <div id="lect-email"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Group 12 — Future Learning Concept · “Cognivue” interactive demo ·
+    Demo content only; not affiliated with Echo360 or Curtin University.
+  </footer>
+</div>
+
+<div id="modal-root"></div>
+<div id="tooltip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="sr-live" class="sr-only" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem;text-align:center">This demo needs JavaScript enabled.</p></noscript>
+
+<script>
+"use strict";
+/* ============================================================
+   Data — lecture, slides, captions, checkpoints, cohort
+   ============================================================ */
+const W1_DURATION = 450; // 7:30
+
+const W1_SLIDES = [
+  {start:0,  end:30, cls:"title-slide", eyebrow:"PHYS1001 Mechanics · Week 1", title:"Projectile Motion",
+   sub:"Dr Elena Marsh · Recorded lecture · Semester 2", bullets:[
+    "Today: what a projectile is, and the independence of motion",
+    "Horizontal and vertical motion, step by step",
+    "Time of flight, range, and the 45° result",
+    "Real-world applications — from games to sport"]},
+  {start:30, end:60, concept:0, eyebrow:"Concept 1 · Definitions", title:"What counts as a projectile?", bullets:[
+    "A <b>projectile</b> is any object moving through the air under <b>gravity alone</b> after launch",
+    "Basketball shots, cannonballs, arrows in a video game — all projectiles",
+    "Once launched: no engine, no propulsion — just gravity"]},
+  {start:60, end:85, concept:0, anim:true, eyebrow:"Concept 1 · The key idea", title:"Horizontal and vertical motion are independent", bullets:[
+    "Gravity pulls <b>vertically only</b> — it never touches the horizontal motion",
+    "The two directions can be analysed completely separately",
+    "This single idea unlocks every projectile problem"]},
+  {start:85, end:115, concept:1, eyebrow:"Concept 2 · Horizontal motion", title:"No horizontal force, no drama", bullets:[
+    "Ignoring air resistance, <b>no horizontal force</b> acts on the projectile",
+    "No force → no acceleration → velocity never changes"],
+   formula:"vₓ = v₀ cos θ   (constant)"},
+  {start:115,end:145, concept:1, eyebrow:"Concept 2 · Horizontal motion", title:"Distance is just velocity × time", bullets:[
+    "Horizontal position grows linearly with time",
+    "Example: 12 m/s for 3 s → <b>36 m</b> downrange"],
+   formula:"x = vₓ · t"},
+  {start:145,end:170, concept:1, eyebrow:"Concept 2 · Common mistake", title:"“Doesn’t it slow down?”", bullets:[
+    "A very common error: assuming horizontal speed decays mid-flight",
+    "Without air resistance <b>nothing slows it down</b>",
+    "The ball keeps its horizontal speed because of inertia"]},
+  {start:170,end:200, concept:2, eyebrow:"Concept 3 · Vertical motion", title:"Gravity is in charge of the vertical", bullets:[
+    "Vertical velocity changes by 9.8 m/s <b>every second</b>, downwards"],
+   formula:"v_y = v₀ sin θ − g·t"},
+  {start:200,end:220, concept:2, eyebrow:"Concept 3 · Vertical motion", title:"At the very top, v_y = 0", bullets:[
+    "The peak is the instant vertical velocity runs out",
+    "Time to reach the peak follows directly:"],
+   formula:"t_peak = v₀y / g"},
+  {start:220,end:260, concept:2, eyebrow:"Concept 3 · Worked example (g = 10)", title:"Straight up at 20 m/s", bullets:[
+    "Time to the top: 20 ÷ 10 = <b>2 s</b>",
+    "Height gained: average speed 10 m/s × 2 s = <b>20 m</b>",
+    "Now you try — checkpoint coming up"]},
+  {start:260,end:290, concept:3, eyebrow:"Concept 4 · Time of flight", title:"Level ground → symmetric flight", bullets:[
+    "Up-time equals down-time, so total time is double the peak time"],
+   formula:"T = 2 v₀ sin θ / g"},
+  {start:290,end:315, concept:3, anim:true, eyebrow:"Concept 4 · Range", title:"Range peaks at 45°", bullets:[
+    "sin 2θ is largest when 2θ = 90° → <b>θ = 45°</b> gives maximum range"],
+   formula:"R = v₀² sin 2θ / g"},
+  {start:315,end:350, concept:3, anim:true, eyebrow:"Concept 4 · A neat result", title:"Complementary angles, identical range", bullets:[
+    "30° and 60° land in <b>exactly the same spot</b>",
+    "One flies low and fast; the other high and slow",
+    "Any pair adding to 90° shares a range"]},
+  {start:350,end:384, concept:4, anim:true, eyebrow:"Concept 5 · Applications", title:"Every game arc is projectile motion", bullets:[
+    "Angry Birds, Rocket League, Minecraft arrows — engines run these equations every frame",
+    "Trajectory previews in games are literally R = v₀² sin 2θ / g"]},
+  {start:384,end:410, concept:4, eyebrow:"Concept 5 · Applications", title:"Sport & engineering", bullets:[
+    "Basketball free throws release near 50° — close to optimal once release height counts",
+    "Water jets, sports analytics, ballistics — same maths everywhere"]},
+  {start:410,end:435, concept:4, eyebrow:"Concept 5 · Recap", title:"Four ideas to keep", bullets:[
+    "Horizontal and vertical motion are <b>independent</b>",
+    "Horizontal velocity is <b>constant</b> (no air resistance)",
+    "Gravity owns the vertical: v_y = v₀y − g·t, zero at the peak",
+    "45° wins the range game; complementary angles tie"]},
+  {start:435,end:9999, cls:"title-slide", eyebrow:"PHYS1001 · Week 1", title:"That’s projectile motion.",
+   sub:"Final applied checkpoint, then see you next week.", bullets:[]}
+];
+
+const W1_CAPTIONS = [
+  [0,"Hello everyone, welcome back to PHYS1001. Today we're looking at projectile motion."],
+  [8,"By the end of this lecture you'll be able to describe, calculate and apply projectile motion."],
+  [18,"We'll cover the definition, horizontal and vertical motion, range, and some real-world applications."],
+  [30,"So — what exactly is a projectile?"],
+  [34,"A projectile is any object moving through the air under the influence of gravity alone after it's launched."],
+  [44,"A basketball shot, a cannonball, an arrow in a video game — all projectiles."],
+  [54,"Once it leaves your hand: no engine, no propulsion — just gravity."],
+  [60,"Here's the single most important idea of today: independence."],
+  [66,"The horizontal motion and the vertical motion are completely independent of each other."],
+  [74,"Gravity only pulls vertically. It has no effect on the horizontal motion at all."],
+  [80,"Let's check that idea before we move on."],
+  [86,"Right — horizontal motion. Ignoring air resistance, there's no horizontal force on the projectile."],
+  [95,"No force means no acceleration, so the horizontal velocity never changes."],
+  [104,"At launch the horizontal component is v-naught cos theta — and it stays at that value."],
+  [115,"Because velocity is constant, horizontal distance is simply velocity times time."],
+  [125,"If a ball travels horizontally at 12 metres per second for 3 seconds, it covers 36 metres."],
+  [136,"Nice and linear — no squared terms, no acceleration."],
+  [145,"A common mistake: assuming the ball somehow runs out of horizontal speed."],
+  [153,"Without air resistance it doesn't — nothing is slowing it down."],
+  [162,"Quick check on that."],
+  [171,"Now the vertical part — this is where gravity lives."],
+  [180,"Vertical velocity changes by nine point eight metres per second, every second, downwards."],
+  [190,"So v-y equals the initial vertical velocity minus g times t."],
+  [200,"Here's a beautiful fact: at the very top of the flight, vertical velocity is exactly zero."],
+  [210,"That gives us the time to the peak: initial vertical velocity divided by g."],
+  [220,"Let's do one together, using g equals ten to keep the numbers friendly."],
+  [228,"Launch a ball straight up at twenty metres per second."],
+  [236,"Time to the top: twenty divided by ten — two seconds."],
+  [244,"And it rises twenty metres. Your turn next."],
+  [261,"Time of flight and range — the exam favourites."],
+  [270,"On level ground the flight is symmetric, so total time is double the time to the peak."],
+  [280,"T equals two v-naught sine theta over g."],
+  [290,"Range is horizontal velocity times flight time — which simplifies to v-naught squared sine two-theta over g."],
+  [302,"Sine two-theta peaks when two-theta is ninety — so forty-five degrees gives maximum range."],
+  [315,"And here's a neat one: complementary angles, like thirty and sixty, land in exactly the same spot."],
+  [330,"One flies low and fast, the other high and slow. Same range."],
+  [342,"Let's see if that stuck."],
+  [351,"Finally — why does any of this matter outside an exam?"],
+  [360,"Every arc you've ever seen in a game — Angry Birds, Rocket League, a Minecraft arrow — is projectile motion."],
+  [374,"Game engines literally run these equations every frame."],
+  [384,"Basketball players release free throws near fifty degrees — close to optimal once you include release height."],
+  [398,"Engineers use the same maths for water jets, sports analytics and ballistics."],
+  [410,"So: motion splits into independent parts, horizontal stays constant, gravity owns the vertical, and forty-five degrees wins the range game."],
+  [428,"That's projectile motion. Try the final applied checkpoint — see you next week."]
+];
+
+const W1_CONCEPTS = [
+  {id:"c1", title:"Independence of motion",      start:30,  cpTime:85},
+  {id:"c2", title:"Horizontal motion",           start:85,  cpTime:170},
+  {id:"c3", title:"Vertical motion & the peak",  start:170, cpTime:260},
+  {id:"c4", title:"Time of flight & range",      start:260, cpTime:350},
+  {id:"c5", title:"Real-world application",      start:350, cpTime:435}
+];
+
+const W1_CHECKPOINTS = {
+  c1:{
+    kind:"Diagnostic checkpoint", typeLabel:"Multiple choice",
+    outcome:"Identify the forces acting on a projectile during flight.",
+    q:{type:"mcq",
+       prompt:"While a thrown ball is in mid-air (ignoring air resistance), which forces act on it?",
+       options:["Gravity only",
+                "Gravity, plus the throw force still carrying it forward",
+                "Gravity, plus air pushing it along",
+                "No forces — it is moving freely"],
+       answer:0},
+    explain:"After launch, the hand no longer touches the ball, so it can’t exert a force. The ball keeps moving forward because of inertia (Newton’s first law), not a stored “throw force”. Gravity is the only force acting — and it acts vertically only.",
+    note:"Projectile = object in flight under gravity alone. Horizontal & vertical motions are independent; nothing “pushes” it forward after launch — that’s inertia.",
+    resources:[
+      {tag:"Reading", label:"The Physics Classroom — What is a projectile?", url:"https://www.physicsclassroom.com/class/vectors/Lesson-2/What-is-a-Projectile"},
+      {tag:"Video",   label:"YouTube — projectile motion introduction", url:"https://www.youtube.com/results?search_query=projectile+motion+introduction"}
+    ],
+    followUp:{type:"mcq", prompt:"Simpler check — true or false: after launch, the ball keeps moving forward because of inertia; no forward force is needed.",
+      options:["True","False"], answer:0},
+    challenge:{type:"mcq", prompt:"Challenge (+150): one ball is dropped, another is fired horizontally at the same instant from the same height. Which hits the ground first?",
+      options:["The dropped ball","The fired ball","Both at the same time","Depends on the launch speed"], answer:2,
+      explain:"Vertical motion is independent of horizontal motion — both balls accelerate downward identically, so they land together."}
+  },
+  c2:{
+    kind:"Concept checkpoint", typeLabel:"Fill in the blank",
+    outcome:"Explain why horizontal velocity stays constant when air resistance is ignored.",
+    q:{type:"blank",
+       prompt:"Ignoring air resistance, a projectile’s horizontal velocity stays ________ for the whole flight.",
+       accept:["constant","the same","same","unchanged","fixed","steady","uniform"],
+       placeholder:"type one word…"},
+    explain:"With no air resistance there is no horizontal force, so there is no horizontal acceleration — the horizontal velocity is constant from launch to landing (vₓ = v₀ cos θ).",
+    note:"Horizontal: zero force → zero acceleration → vₓ = v₀cosθ is constant, and x = vₓ·t. Horizontal distance grows linearly with time.",
+    resources:[
+      {tag:"Course", label:"Khan Academy — two-dimensional motion", url:"https://www.khanacademy.org/science/physics/two-dimensional-motion"},
+      {tag:"Video",  label:"YouTube — horizontal projectile motion", url:"https://www.youtube.com/results?search_query=horizontal+projectile+motion"}
+    ],
+    followUp:{type:"mcq", prompt:"Simpler check — there is no horizontal force on the projectile. What is its horizontal acceleration?",
+      options:["Zero","9.8 m/s² forwards","9.8 m/s² backwards"], answer:0},
+    challenge:{type:"calc", prompt:"Challenge (+150): a dart leaves a launcher with horizontal velocity 8 m/s. How far downrange is it after 2.5 s? (metres)",
+      answer:20, tol:0.2, unit:"m",
+      explain:"x = vₓ·t = 8 × 2.5 = 20 m. Constant velocity — no acceleration terms needed."}
+  },
+  c3:{
+    kind:"Concept checkpoint", typeLabel:"Short calculation",
+    outcome:"Calculate the time for a projectile to reach the top of its flight.",
+    q:{type:"calc",
+       prompt:"A ball is kicked with an initial vertical velocity of 30 m/s. Using g = 10 m/s², how many seconds does it take to reach the top of its flight?",
+       answer:3, tol:0.05, unit:"s", placeholder:"e.g. 2"},
+    explain:"At the peak, vertical velocity is zero. t_peak = v₀y / g = 30 ÷ 10 = 3 s. Gravity strips 10 m/s of vertical speed every second.",
+    note:"Vertical: v_y = v₀y − g·t. At the peak v_y = 0, so t_peak = v₀y/g. With g = 10: 30 m/s up → 3 s to the top.",
+    resources:[
+      {tag:"Course", label:"Khan Academy — two-dimensional motion", url:"https://www.khanacademy.org/science/physics/two-dimensional-motion"},
+      {tag:"Reading", label:"The Physics Classroom — initial velocity components", url:"https://www.physicsclassroom.com/class/vectors/Lesson-2/Initial-Velocity-Components"}
+    ],
+    followUp:{type:"calc", prompt:"Simpler check — vertical velocity 10 m/s, g = 10 m/s². Seconds to the top?",
+      answer:1, tol:0.05, unit:"s"},
+    challenge:{type:"calc", prompt:"Challenge (+150): same kick (30 m/s vertical, g = 10). What maximum height does it reach? (metres)",
+      answer:45, tol:0.5, unit:"m",
+      explain:"h = v₀y²/(2g) = 900 ÷ 20 = 45 m — or average speed 15 m/s × 3 s."}
+  },
+  c4:{
+    kind:"Concept checkpoint", typeLabel:"Multiple choice",
+    outcome:"Apply the range equation to choose the optimal launch angle.",
+    q:{type:"mcq",
+       prompt:"On level ground, ignoring air resistance, which launch angle gives the maximum range?",
+       options:["30°","45°","60°","90°"],
+       answer:1},
+    explain:"R = v₀² sin 2θ / g, and sin 2θ is largest when 2θ = 90°, i.e. θ = 45°. Steeper angles buy hang time but give up too much horizontal velocity.",
+    note:"T = 2v₀sinθ/g on level ground. R = v₀²sin2θ/g → maximum at 45°. Complementary angles (30° & 60°) share the same range.",
+    resources:[
+      {tag:"Reference", label:"Wikipedia — projectile motion (time of flight & range)", url:"https://en.wikipedia.org/wiki/Projectile_motion"},
+      {tag:"Video", label:"YouTube — range equation explained", url:"https://www.youtube.com/results?search_query=projectile+range+equation+45+degrees"}
+    ],
+    followUp:{type:"mcq", prompt:"Simpler check — true or false: 30° and 60° launches (same speed, level ground) land at the same range.",
+      options:["True","False"], answer:0},
+    challenge:{type:"mcq", prompt:"Challenge (+150): which pair of launch angles lands at the same range?",
+      options:["20° and 70°","25° and 75°","40° and 60°","10° and 100°"], answer:0,
+      explain:"Ranges match when angles are complementary — they sum to 90°. Only 20° + 70° = 90°."}
+  },
+  c5:{
+    kind:"Applied checkpoint", typeLabel:"Real-world short answer",
+    outcome:"Apply projectile-motion reasoning to a real-world scenario.",
+    q:{type:"short",
+       prompt:"Your game character can throw a spear at 45° or 60° with the same speed. In one or two sentences, explain which throw lands further, and why.",
+       keywords:["45","further","range","horizontal","higher","maximum","hang","steep","vertical","trade"],
+       need:2,
+       model:"The 45° throw lands further — it gives the best trade-off between horizontal velocity and time in the air. The 60° throw goes higher and hangs longer, but its horizontal velocity is smaller, so the extra hang time doesn’t make up for it."},
+    explain:"Range is horizontal velocity × flight time. Steeper throws gain hang time but lose horizontal velocity; 45° balances the two perfectly (R = v₀² sin 2θ / g).",
+    note:"Applied: range = vₓ × T. 45° maximises the trade-off between horizontal speed and hang time — exactly why game engines and athletes aim near it.",
+    resources:[
+      {tag:"Video", label:"YouTube — the physics inside video games", url:"https://www.youtube.com/results?search_query=projectile+physics+in+video+games"},
+      {tag:"Course", label:"Khan Academy — two-dimensional motion", url:"https://www.khanacademy.org/science/physics/two-dimensional-motion"}
+    ],
+    followUp:{type:"mcq", prompt:"Simpler check — which throw spends longer in the air?",
+      options:["The 45° throw","The 60° throw","Both the same"], answer:1}
+  }
+};
+
+/* Simulated cohort (n = 148) — per concept */
+const W1_COHORT = [
+  {acc:62, wrongPct:31, wrong:"“Gravity plus the throw force” — the classic impetus misconception: believing something must keep pushing the ball forward."},
+  {acc:78, wrongPct:15, wrong:"“It gradually slows down” — students add imaginary air resistance and decay the horizontal velocity."},
+  {acc:55, wrongPct:34, wrong:"Using g = 9.8 after being told g = 10, or solving v = v₀ − gt with a sign error (answers of 0.33 s or −3 s)."},
+  {acc:71, wrongPct:22, wrong:"“60°” — assuming a steeper angle always throws further because the projectile stays airborne longer."},
+  {acc:66, wrongPct:20, wrong:"Explaining hang time only, without mentioning the horizontal-velocity trade-off that actually decides the range."}
+];
+const W1_COHORT_N = 148;
+
+/* ============================================================
+   Week 2 — Forces & Newton’s Laws
+   ============================================================ */
+const W2_SLIDES = [
+  {start:0,  end:30, cls:"title-slide", eyebrow:"PHYS1001 Mechanics · Week 2", title:"Forces & Newton’s Laws",
+   sub:"Dr Elena Marsh · Recorded lecture · Semester 2", bullets:[
+    "Today: what a force is, and why only the net force matters",
+    "Newton’s first and second laws, step by step",
+    "Mass versus weight — they are not the same thing",
+    "Action–reaction pairs and real-world applications"]},
+  {start:30, end:60, concept:0, eyebrow:"Concept 1 · Net force", title:"Forces add up — only the net counts", bullets:[
+    "A <b>force</b> is a push or a pull, measured in newtons (N)",
+    "Several forces can act at once — they combine into one <b>net force</b>",
+    "Balanced forces (net = 0) change <b>nothing</b> about the motion"]},
+  {start:60, end:85, concept:0, eyebrow:"Concept 1 · Newton’s first law", title:"No net force → velocity stays the same", bullets:[
+    "An object keeps its velocity — speed <b>and</b> direction — unless a net force acts",
+    "Moving objects don’t need a force to keep moving: that’s <b>inertia</b>",
+    "A puck on frictionless ice would glide forever"]},
+  {start:85, end:115, concept:1, eyebrow:"Concept 2 · Newton’s second law", title:"Net force causes acceleration", bullets:[
+    "An unbalanced force changes velocity — the object <b>accelerates</b>",
+    "Double the force → double the acceleration; double the mass → half"],
+   formula:"F = m · a"},
+  {start:115,end:145, concept:1, eyebrow:"Concept 2 · Using F = ma", title:"Plug in, solve, check the units", bullets:[
+    "A 12 N net force on a 4 kg trolley: a = F / m = <b>3 m/s²</b>",
+    "Units matter: one newton is one kg·m/s²"],
+   formula:"a = F / m"},
+  {start:145,end:170, concept:1, eyebrow:"Concept 2 · Common mistake", title:"Force ≠ velocity", bullets:[
+    "A very common error: thinking a force is needed to <b>have</b> velocity",
+    "Force is only needed to <b>change</b> velocity",
+    "Constant velocity means the net force is exactly zero"]},
+  {start:170,end:200, concept:2, eyebrow:"Concept 3 · Mass vs weight", title:"Mass is stuff; weight is a force", bullets:[
+    "<b>Mass</b> (kg): how much matter — the same everywhere in the universe",
+    "<b>Weight</b> (N): the force of gravity pulling on that mass"],
+   formula:"W = m · g"},
+  {start:200,end:220, concept:2, eyebrow:"Concept 3 · Changing g", title:"Same you, different weight", bullets:[
+    "On the Moon g ≈ 1.6 m/s² — your weight drops to about a sixth",
+    "Your mass doesn’t change at all"]},
+  {start:220,end:260, concept:2, eyebrow:"Concept 3 · Worked example (g = 10)", title:"A 70 kg student", bullets:[
+    "Weight on Earth: 70 × 10 = <b>700 N</b>",
+    "Weight on the Moon (g = 1.6): 70 × 1.6 = <b>112 N</b>",
+    "Mass in both places: <b>70 kg</b> — checkpoint coming up"]},
+  {start:260,end:290, concept:3, eyebrow:"Concept 4 · Newton’s third law", title:"Forces come in pairs", bullets:[
+    "Push on anything and it pushes back — equal size, opposite direction"],
+   formula:"F(A on B) = −F(B on A)"},
+  {start:290,end:315, concept:3, eyebrow:"Concept 4 · The key detail", title:"The pair acts on different objects", bullets:[
+    "Action and reaction never cancel — they act on <b>different</b> bodies",
+    "You push the wall; the wall pushes <b>you</b>"]},
+  {start:315,end:350, concept:3, eyebrow:"Concept 4 · Propulsion", title:"Walking, swimming, rockets", bullets:[
+    "You walk by pushing the ground <b>backwards</b> — the ground pushes you forwards",
+    "A rocket throws exhaust gas down; the exhaust pushes the rocket up",
+    "No road, water or air needed — pairs work in a vacuum"]},
+  {start:350,end:384, concept:4, eyebrow:"Concept 5 · Applications", title:"Newton’s laws keep you alive in a crash", bullets:[
+    "In a sudden stop your body <b>keeps moving</b> — inertia (first law)",
+    "Seatbelts and airbags supply the stopping force, spread over time",
+    "Crumple zones lower the force by lowering the deceleration (second law)"]},
+  {start:384,end:410, concept:4, eyebrow:"Concept 5 · Applications", title:"Sport & engineering", bullets:[
+    "Sprinters’ starting blocks: push back hard, get pushed forward (third law)",
+    "Engineers size engines and brakes with F = ma every day"]},
+  {start:410,end:435, concept:4, eyebrow:"Concept 5 · Recap", title:"Four ideas to keep", bullets:[
+    "Only the <b>net</b> force changes motion; balanced forces change nothing",
+    "F = ma — force causes <b>acceleration</b>, not velocity",
+    "Mass (kg) is constant; weight (N) = mg changes with gravity",
+    "Forces come in equal–opposite pairs acting on <b>different</b> objects"]},
+  {start:435,end:9999, cls:"title-slide", eyebrow:"PHYS1001 · Week 2", title:"That’s Newton’s laws.",
+   sub:"Final applied checkpoint, then see you next week.", bullets:[]}
+];
+
+const W2_CAPTIONS = [
+  [0,"Welcome back to PHYS1001. This week: forces, and Newton's laws of motion."],
+  [8,"By the end you'll be able to work with net force, F equals m a, weight, and action–reaction pairs."],
+  [18,"Let's start with what a force actually is."],
+  [30,"A force is simply a push or a pull, and we measure it in newtons."],
+  [38,"Several forces usually act at once — what matters is the net force, the sum of all of them."],
+  [48,"If the forces balance, the net force is zero, and nothing about the motion changes."],
+  [60,"That's Newton's first law: an object keeps its velocity unless a net force acts on it."],
+  [68,"Moving objects don't need a push to keep moving — that's inertia."],
+  [76,"A hockey puck on frictionless ice would glide forever."],
+  [80,"Quick check before we move on."],
+  [86,"Newton's second law: an unbalanced force causes acceleration."],
+  [94,"Double the force, double the acceleration. Double the mass, half the acceleration."],
+  [104,"In symbols: F equals m times a."],
+  [115,"Let's use it. A twelve newton net force acts on a four kilogram trolley."],
+  [124,"a equals F over m: twelve over four — three metres per second squared."],
+  [136,"Check your units: a newton is a kilogram metre per second squared."],
+  [145,"A very common mistake: thinking you need a force to have velocity."],
+  [153,"You only need a force to change velocity. Constant velocity means zero net force."],
+  [162,"Let's check that idea."],
+  [171,"Now mass versus weight — they are not the same thing."],
+  [180,"Mass, in kilograms, measures how much matter you're made of. It's the same everywhere."],
+  [190,"Weight, in newtons, is the force of gravity on that mass: W equals m g."],
+  [200,"On the Moon, g is about one point six — your weight drops to a sixth."],
+  [210,"Your mass? Completely unchanged."],
+  [220,"Worked example, g equals ten. A seventy kilogram student."],
+  [228,"Weight on Earth: seventy times ten — seven hundred newtons."],
+  [236,"On the Moon: seventy times one point six — one hundred and twelve newtons."],
+  [244,"Mass in both places: seventy kilograms. Your turn next."],
+  [261,"Newton's third law: forces always come in pairs."],
+  [270,"Push on anything, and it pushes back with an equal force in the opposite direction."],
+  [280,"Here's the detail everyone misses: the two forces act on different objects."],
+  [290,"That's why they never cancel — one acts on you, the other on the thing you pushed."],
+  [300,"You push a wall; the wall pushes you."],
+  [315,"This is how all propulsion works."],
+  [322,"You walk by pushing the ground backwards — the ground pushes you forwards."],
+  [332,"A rocket hurls exhaust gas downwards, and the exhaust pushes the rocket up."],
+  [342,"Let's see if that stuck."],
+  [351,"Finally — why this matters outside the exam."],
+  [360,"In a sudden stop, your body keeps moving. That's inertia, Newton's first law."],
+  [370,"The seatbelt supplies the stopping force — spread out, so it doesn't injure you."],
+  [380,"Crumple zones stretch the stop over time, lowering the deceleration and the force."],
+  [390,"Sprinters push back on the blocks and get pushed forwards — third law at work."],
+  [400,"Engineers size engines and brakes with F equals m a every single day."],
+  [410,"So: only the net force counts, F equals m a, weight is m g and changes with gravity, and forces come in pairs."],
+  [428,"That's Newton's laws. Try the final applied checkpoint — see you next week."]
+];
+
+const W2_CONCEPTS = [
+  {id:"w2c1", title:"Net force & inertia",          start:30,  cpTime:85},
+  {id:"w2c2", title:"Newton’s second law (F = ma)", start:85,  cpTime:170},
+  {id:"w2c3", title:"Mass vs weight",               start:170, cpTime:260},
+  {id:"w2c4", title:"Newton’s third law",           start:260, cpTime:350},
+  {id:"w2c5", title:"Real-world application",       start:350, cpTime:435}
+];
+
+const W2_CHECKPOINTS = {
+  w2c1:{
+    kind:"Diagnostic checkpoint", typeLabel:"Multiple choice",
+    outcome:"Identify the net force on an object moving at constant velocity.",
+    q:{type:"mcq",
+       prompt:"A hockey puck glides across frictionless ice at a constant velocity. What is the net force on it?",
+       options:["Zero",
+                "A forward force from the original push",
+                "A forward force from its momentum",
+                "Friction, acting forward"],
+       answer:0},
+    explain:"Constant velocity means zero acceleration, and zero acceleration means zero net force (Newton’s first law). Nothing needs to keep pushing the puck — it keeps moving because of inertia.",
+    note:"Newton’s 1st law: no net force → velocity unchanged. Moving objects need no forward force — that’s inertia. Balanced forces = zero net force = no change in motion.",
+    resources:[
+      {tag:"Reading", label:"The Physics Classroom — Newton’s first law", url:"https://www.physicsclassroom.com/class/newtlaws/Lesson-1/Newton-s-First-Law"},
+      {tag:"Video",   label:"YouTube — Newton’s first law & inertia", url:"https://www.youtube.com/results?search_query=newtons+first+law+inertia"}
+    ],
+    followUp:{type:"mcq", prompt:"Simpler check — true or false: a constant force is needed to keep an object moving at constant speed.",
+      options:["True","False"], answer:1},
+    challenge:{type:"mcq", prompt:"Challenge (+150): a lift moves upward at a constant speed. How does the cable tension compare with the lift’s weight?",
+      options:["Tension is greater than the weight","Tension equals the weight","Tension is less than the weight","Depends on the speed"], answer:1,
+      explain:"Constant velocity → zero net force, so the upward tension must exactly balance the downward weight — at any constant speed."}
+  },
+  w2c2:{
+    kind:"Concept checkpoint", typeLabel:"Short calculation",
+    outcome:"Apply F = ma to calculate an acceleration.",
+    q:{type:"calc",
+       prompt:"A net force of 18 N acts on a 6 kg crate. Using F = ma, what is its acceleration? (m/s²)",
+       answer:3, tol:0.05, unit:"m/s²", placeholder:"e.g. 5"},
+    explain:"a = F / m = 18 ÷ 6 = 3 m/s². Force causes acceleration — and the same force on a bigger mass gives a smaller acceleration.",
+    note:"Newton’s 2nd law: F = ma → a = F/m (e.g. 18 N on 6 kg → 3 m/s²). Double the force doubles a; double the mass halves it. Units: 1 N = 1 kg·m/s².",
+    resources:[
+      {tag:"Course", label:"Khan Academy — forces & Newton’s laws", url:"https://www.khanacademy.org/science/physics/forces-newtons-laws"},
+      {tag:"Reading", label:"The Physics Classroom — Newton’s second law", url:"https://www.physicsclassroom.com/class/newtlaws/Lesson-3/Newton-s-Second-Law"}
+    ],
+    followUp:{type:"calc", prompt:"Simpler check — a 10 N net force on a 2 kg mass. What is the acceleration? (m/s²)",
+      answer:5, tol:0.05, unit:"m/s²"},
+    challenge:{type:"calc", prompt:"Challenge (+150): a force gives a 2 kg mass an acceleration of 6 m/s². What acceleration does the same force give a 3 kg mass? (m/s²)",
+      answer:4, tol:0.05, unit:"m/s²",
+      explain:"First find the force: F = 2 × 6 = 12 N. Then a = 12 ÷ 3 = 4 m/s²."}
+  },
+  w2c3:{
+    kind:"Concept checkpoint", typeLabel:"Fill in the blank",
+    outcome:"Distinguish mass from weight.",
+    q:{type:"blank",
+       prompt:"An astronaut travels from Earth to the Moon. Their mass stays the same, but their ________ becomes about six times smaller.",
+       accept:["weight","weight force","gravitational force","force of gravity"],
+       placeholder:"type one word…"},
+    explain:"Mass (kg) measures how much matter there is and never changes with location. Weight (N) is the gravitational force W = mg — and on the Moon g ≈ 1.6 m/s², about a sixth of Earth’s 9.8.",
+    note:"Mass (kg) = amount of matter, constant everywhere. Weight (N) = mg, a force that changes with gravity. Moon g ≈ 1.6 m/s² → weight ≈ 1/6 of Earth’s.",
+    resources:[
+      {tag:"Reading", label:"The Physics Classroom — types of forces", url:"https://www.physicsclassroom.com/class/newtlaws/Lesson-2/Types-of-Forces"},
+      {tag:"Video",   label:"YouTube — mass vs weight explained", url:"https://www.youtube.com/results?search_query=mass+vs+weight+physics"}
+    ],
+    followUp:{type:"mcq", prompt:"Simpler check — which of these is measured in newtons?",
+      options:["Mass","Weight","Both"], answer:1},
+    challenge:{type:"calc", prompt:"Challenge (+150): an 80 kg astronaut stands on the Moon (g = 1.6 m/s²). What is their weight there? (newtons)",
+      answer:128, tol:1, unit:"N",
+      explain:"W = mg = 80 × 1.6 = 128 N. Their mass is still 80 kg — only the weight changed."}
+  },
+  w2c4:{
+    kind:"Concept checkpoint", typeLabel:"Multiple choice",
+    outcome:"Identify action–reaction force pairs correctly.",
+    q:{type:"mcq",
+       prompt:"A swimmer pushes backwards on the water. What force propels the swimmer forwards?",
+       options:["The water pushing forwards on the swimmer",
+                "The swimmer’s muscles",
+                "Their forward momentum",
+                "The buoyant force"],
+       answer:0},
+    explain:"Newton’s third law: the swimmer pushes the water backwards, so the water pushes the swimmer forwards with an equal and opposite force. The pair acts on different objects — one on the water, one on the swimmer.",
+    note:"Newton’s 3rd law: forces come in equal–opposite pairs acting on different objects. Push the water back → the water pushes you forward. Pairs never cancel, because they act on different bodies.",
+    resources:[
+      {tag:"Reading", label:"The Physics Classroom — Newton’s third law", url:"https://www.physicsclassroom.com/class/newtlaws/Lesson-4/Newton-s-Third-Law"},
+      {tag:"Video",   label:"YouTube — action reaction pairs", url:"https://www.youtube.com/results?search_query=newtons+third+law+action+reaction+pairs"}
+    ],
+    followUp:{type:"mcq", prompt:"Simpler check — true or false: action and reaction forces act on two different objects.",
+      options:["True","False"], answer:0},
+    challenge:{type:"mcq", prompt:"Challenge (+150): Earth pulls you down with a 700 N gravitational force. What is the reaction to that force?",
+      options:["The ground pushing up on you with 700 N","You pulling Earth up with 700 N","Your weight, 700 N","There is no reaction while you stand still"], answer:1,
+      explain:"The reaction to “Earth pulls you” is “you pull Earth” — same size, opposite direction, acting on the other object. The ground’s upward push is a different force pair."}
+  },
+  w2c5:{
+    kind:"Applied checkpoint", typeLabel:"Real-world short answer",
+    outcome:"Apply Newton’s laws to a real-world safety scenario.",
+    q:{type:"short",
+       prompt:"Using Newton’s laws, explain in one or two sentences why a seatbelt is essential when a car stops suddenly.",
+       keywords:["inertia","first","keep","moving","forward","force","stop","decelerat","slow","newton"],
+       need:2,
+       model:"When the car stops suddenly your body keeps moving forward because of inertia (Newton’s first law). The seatbelt supplies the backward force that decelerates you safely — instead of the windscreen doing it."},
+    explain:"Your body isn’t rigidly attached to the car, so when the car stops your body keeps its forward velocity (first law). The belt applies the stopping force over a longer time, which keeps the force on you survivable (second law).",
+    note:"Applied: in a crash the body continues at the car’s old velocity (inertia). Belts and airbags supply the stopping force gradually — lower deceleration → lower force (F = ma).",
+    resources:[
+      {tag:"Video", label:"YouTube — the physics of car crashes", url:"https://www.youtube.com/results?search_query=physics+of+car+crashes+inertia+seatbelt"},
+      {tag:"Course", label:"Khan Academy — forces & Newton’s laws", url:"https://www.khanacademy.org/science/physics/forces-newtons-laws"}
+    ],
+    followUp:{type:"mcq", prompt:"Simpler check — the instant the car stops, your body initially…",
+      options:["Keeps moving forward","Stops with the car","Gets pushed backward"], answer:0}
+  }
+};
+
+/* Simulated cohort (n = 143) — per Week 2 concept */
+const W2_COHORT = [
+  {acc:70, wrongPct:22, wrong:"“A forward force from the original push” — the impetus misconception again: motion doesn’t need a maintaining force."},
+  {acc:58, wrongPct:27, wrong:"Computing a = F × m instead of F ÷ m (answers of 48 m/s²), or dropping the units entirely."},
+  {acc:74, wrongPct:18, wrong:"“Mass changes on the Moon” — conflating mass with weight; several answered that both change."},
+  {acc:52, wrongPct:33, wrong:"“The swimmer’s muscles” — naming an internal force instead of the water’s reaction force on the swimmer."},
+  {acc:63, wrongPct:24, wrong:"Describing the belt “absorbing the impact” without mentioning inertia or the stopping force."}
+];
+
+/* ============================================================
+   Weeks — everything the player & views need, per recording
+   ============================================================ */
+const WEEKS = [
+  {week:1, title:"Projectile Motion",      duration:W1_DURATION, slides:W1_SLIDES, captions:W1_CAPTIONS,
+   concepts:W1_CONCEPTS, checkpoints:W1_CHECKPOINTS, cohort:W1_COHORT, cohortN:W1_COHORT_N},
+  {week:2, title:"Forces & Newton’s Laws", duration:450, slides:W2_SLIDES, captions:W2_CAPTIONS,
+   concepts:W2_CONCEPTS, checkpoints:W2_CHECKPOINTS, cohort:W2_COHORT, cohortN:143}
+];
+let CUR = WEEKS[0]; // set from saved state at boot
+
+/* Canonical lecture fields every week entry supports — derived once from the authored
+   keys so the two never drift: weekId, weekNumber, lectureTitle, topic, videoSource
+   (this demo synthesises its video from timed slides + captions), duration, checkpoints. */
+WEEKS.forEach(w=>{
+  w.weekId="week-"+w.week;
+  w.weekNumber=w.week;
+  w.topic=w.title;
+  w.lectureTitle="Week "+w.week+" — "+w.title;
+  w.videoSource={kind:"simulated-recording", slides:w.slides, captions:w.captions};
+});
+
+/* Canonical fields every checkpoint data object supports — derived once from the
+   authored keys so the two never drift: conceptTitle, timestamp, question, options,
+   correctAnswer, explanation, takeNote, recommendedResources. */
+WEEKS.forEach(w=>w.concepts.forEach(c=>{
+  const cp=w.checkpoints[c.id]; if(!cp) return;
+  cp.conceptTitle=c.title;
+  cp.timestamp=c.start; // where this concept's explanation begins
+  cp.question=cp.q.prompt;
+  cp.options=cp.q.options||null; // null for typed (blank/calc/short) answers
+  cp.correctAnswer=cp.q.type==="mcq"?cp.q.options[cp.q.answer]
+    :cp.q.type==="blank"?cp.q.accept[0]
+    :cp.q.type==="calc"?cp.q.answer+(cp.q.unit?" "+cp.q.unit:"")
+    :cp.q.model;
+  cp.explanation=cp.explain;
+  cp.takeNote=cp.note;
+  cp.recommendedResources=cp.resources;
+}));
+
+const BOARD_BASE = [
+  ["Aisha K.",2610],["Liam T.",2455],["Mei C.",2320],["Noah P.",2105],["Sofia R.",1880],
+  ["Jack W.",1690],["Priya S.",1540],["Ethan B.",1345],["Zara H.",1120]
+];
+
+/* ============================================================
+   State
+   ============================================================ */
+const STORE_KEY = "ilc_demo_v3"; // v3: six checkpoint states (ids c1–c5 = Week 1, w2c1–w2c5 = Week 2)
+const LEGACY_KEY = "ilc_demo_v2"; // v2 used status "wrong" and couldn't record "notAttempted"; kept in place as a rollback backup
+const defaultState = () => ({
+  name:"", started:false, points:0, streak:0, bestStreak:0, wk:0,
+  // cps: id -> {status, firstTry, pts, followUp, challenge, tries}
+  // status: null (not reached) | "correct" | "incorrect" | "skipped" | "notAttempted"
+  // "available" (reached, unanswered) is derived from the playhead, never stored
+  cps:{},
+  notes:[], // {cpId, wk, time, title, text}
+  finished:{}, // week index -> true once that viewing session was finished
+  ccOn:true, voiceOn:false
+});
+let S = defaultState();
+try{
+  const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(LEGACY_KEY);
+  if(raw) S = Object.assign(defaultState(), JSON.parse(raw));
+}catch(e){}
+/* v2 → v3 migration (idempotent): rename status "wrong" → "incorrect". Points, firstTry,
+   notes and sub-quiz results carry over unchanged. v2 nulls stay "not reached" — v2 could
+   not distinguish them from "not attempted", so they are never guessed. */
+Object.values(S.cps).forEach(st=>{ if(st && st.status==="wrong") st.status="incorrect"; });
+if(!WEEKS[S.wk]) S.wk = 0;
+CUR = WEEKS[S.wk];
+const save = ()=>{ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} };
+
+const P = { t:0, playing:false, speed:1, modalOpen:false, cpOpenedAt:0, rearmed:new Set(), lastConcept:-2, reveal:false };
+const SPEEDS = [1,1.5,2,4];
+
+/* ============================================================
+   Helpers
+   ============================================================ */
+const $ = s=>document.querySelector(s);
+const $$ = s=>Array.from(document.querySelectorAll(s));
+const fmt = t=>{ t=Math.max(0,Math.floor(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); };
+/* spoken form of a timestamp for aria-labels, e.g. "1 minute 25 seconds" */
+const ariaTime = t=>{ t=Math.max(0,Math.floor(t)); const m=Math.floor(t/60), s=t%60;
+  if(!m) return s+" second"+(s===1?"":"s");
+  return m+" minute"+(m===1?"":"s")+(s?" "+s+" second"+(s===1?"":"s"):""); };
+const esc = s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let toastTimer=null;
+function toast(msg){
+  const el=$("#toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+}
+
+function cpState(id){ if(!S.cps[id]) S.cps[id]={status:null,firstTry:null,pts:0,followUp:null,challenge:null,tries:0}; return S.cps[id]; }
+/* current-week views of the shared per-week calculations (weekDone / ftStatsFor) —
+   "done" = answered (correct or incorrect); skipped and not-attempted stay open */
+function doneCount(){ return weekDone(S.wk); }
+function firstTryStats(){ return ftStatsFor(S.wk); }
+
+/* ============================================================
+   Theme
+   ============================================================ */
+(function initTheme(){
+  let saved=null;
+  try{ saved = localStorage.getItem("ilc_theme"); }catch(e){}
+  if(saved) document.documentElement.dataset.theme = saved;
+  $("#btn-theme").addEventListener("click",()=>{
+    const cur = document.documentElement.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light");
+    const next = cur==="dark" ? "light":"dark";
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem("ilc_theme", next); }catch(e){}
+  });
+})();
+
+/* ============================================================
+   Tabs / views
+   ============================================================ */
+function showView(v){
+  $$(".tab").forEach(t=>t.setAttribute("aria-selected", String(t.dataset.view===v)));
+  $$(".view").forEach(sec=>{ sec.hidden = sec.id !== "view-"+v; });
+  if(v==="progress") renderProgress();
+  if(v==="board") renderBoard();
+  if(v==="lecturer") renderLecturer();
+  if(v!=="lecture" && P.playing) pause();
+}
+$$(".tab").forEach(t=>t.addEventListener("click",()=>showView(t.dataset.view)));
+$(".tabs").addEventListener("keydown",e=>{
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return;
+  const tabs=$$(".tab"), i=tabs.indexOf(document.activeElement);
+  if(i<0) return;
+  const j=(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+  e.preventDefault(); tabs[j].focus(); tabs[j].click();
+});
+
+/* ============================================================
+   Week switching — two recordings, one player
+   ============================================================ */
+function weekDone(i){
+  return WEEKS[i].concepts.filter(c=>{const st=S.cps[c.id];return st&&(st.status==="correct"||st.status==="incorrect");}).length;
+}
+function weekPts(i){
+  return WEEKS[i].concepts.reduce((a,c)=>a+((S.cps[c.id]&&S.cps[c.id].pts)||0),0);
+}
+function renderWeekChrome(){
+  $("#echo-crumb").textContent="Mechanics - PHYS1001 Mechanics (Semester 2 2026 Bentley Perth Campus - INT[1]) / PHYS1001 Mechanics (2026 Semester 2) 105.413:LT - Week "+CUR.week;
+  $("#strip-sub").textContent="· Week "+CUR.week+" — "+CUR.title+" · Dr Elena Marsh";
+  $("#rail-title").textContent="Week "+CUR.week+" — "+CUR.title;
+  $("#t-total").textContent=fmt(CUR.duration);
+  $("#scrubber").setAttribute("aria-valuemax",String(CUR.duration));
+  $("#vid-select").innerHTML=WEEKS.map((w,i)=>{
+    const done=weekDone(i), pts=weekPts(i);
+    const status=S.finished[i]
+      ? `Session finished · ${done}/${w.concepts.length} answered · ${pts.toLocaleString()} pts`
+      : done?`${done}/${w.concepts.length} checkpoints · ${pts.toLocaleString()} pts`:`Not started · ${w.concepts.length} checkpoints`;
+    return `<button class="vid-btn" data-wk="${i}" aria-pressed="${i===S.wk}" title="Open the Week ${w.week} recording">
+      <span class="wk">Week ${w.week} · recording</span>
+      <span class="tt">${esc(w.title)}</span>
+      <span class="st">${status}</span></button>`;
+  }).join("");
+  $$("#vid-select .vid-btn").forEach(b=>b.addEventListener("click",()=>switchWeek(+b.dataset.wk)));
+}
+function switchWeek(i,{quiet}={}){
+  if(!WEEKS[i]) return;
+  if(P.modalOpen) return; // never switch mid-quiz
+  if(i===S.wk){ renderWeekChrome(); return; }
+  S.wk=i; CUR=WEEKS[i]; save();
+  pause();
+  P.t=0; P.lastConcept=-2; P.rearmed.clear();
+  curSlide=-1; curCap=-1;
+  renderWeekChrome();
+  renderSlide(true); renderCaption(); updateTransport(); renderRail();
+  if(!quiet) toast("Week "+CUR.week+" — “"+CUR.title+"” loaded.");
+}
+/* The single timestamp-navigation path — every timestamp link routes through here.
+   Identifies the week, loads that recording, opens the Lecture tab, seeks, resumes
+   playback and places keyboard focus on the player controls. Never touches progress. */
+function gotoWeekTime(wk,t){
+  if(P.modalOpen){ toast("Finish or skip the open quiz first."); return; }
+  if(wk!==S.wk){ switchWeek(wk,{quiet:true}); if(wk!==S.wk) return; }
+  showView("lecture"); seek(t); play();
+  $("#btn-play").focus();
+}
+
+/* ============================================================
+   Player — slides, captions, canvas
+   ============================================================ */
+let curSlide=-1, curCap=-1;
+function slideAt(t){ for(let i=CUR.slides.length-1;i>=0;i--) if(t>=CUR.slides[i].start) return i; return 0; }
+function capAt(t){ let idx=-1; for(let i=0;i<CUR.captions.length;i++){ if(t>=CUR.captions[i][0]) idx=i; else break; } return idx; }
+
+function renderSlide(force){
+  const i = slideAt(P.t);
+  if(i===curSlide && !force) return;
+  curSlide=i;
+  const s=CUR.slides[i];
+  const el=$("#slide");
+  el.className = "slide"+(s.cls?" "+s.cls:"");
+  let html = `<div class="s-eyebrow">${esc(s.eyebrow||"")}</div><h2>${esc(s.title)}</h2>`;
+  if(s.sub) html += `<div class="sub">${esc(s.sub)}</div>`;
+  if(s.bullets && s.bullets.length) html += "<ul>"+s.bullets.map(b=>`<li>${b}</li>`).join("")+"</ul>";
+  if(s.formula) html += `<div class="formula">${esc(s.formula)}</div>`;
+  el.innerHTML = html;
+  $("#arc-canvas").style.display = s.anim ? "block":"none";
+  if(s.anim) drawArc();
+}
+
+function renderCaption(){
+  const i = capAt(P.t);
+  const el=$("#captions");
+  if(i!==curCap){
+    curCap=i;
+    if(i>=0){
+      el.textContent = CUR.captions[i][1];
+      if(S.voiceOn && P.playing) speak(CUR.captions[i][1]);
+    }
+  }
+  el.hidden = !S.ccOn || i<0;
+}
+
+/* canvas projectile animation */
+const cv=$("#arc-canvas"), cx=cv.getContext("2d");
+let arcPhase=0;
+function drawArc(){
+  const w=cv.width,h=cv.height;
+  cx.clearRect(0,0,w,h);
+  const pad=16, gy=h-14;
+  cx.strokeStyle="rgba(255,255,255,.25)"; cx.lineWidth=1.5;
+  cx.beginPath(); cx.moveTo(pad,gy); cx.lineTo(w-pad,gy); cx.stroke();
+  const gold=getComputedStyle(document.documentElement).getPropertyValue("--gold").trim()||"#eda100";
+  // trajectory
+  cx.strokeStyle=gold; cx.lineWidth=2; cx.setLineDash([5,5]);
+  cx.beginPath();
+  for(let k=0;k<=40;k++){
+    const u=k/40, x=pad+u*(w-2*pad), y=gy-4*(gy-24)*u*(1-u);
+    k?cx.lineTo(x,y):cx.moveTo(x,y);
+  }
+  cx.stroke(); cx.setLineDash([]);
+  // ball
+  const u=REDUCED?0.5:arcPhase;
+  const bx=pad+u*(w-2*pad), by=gy-4*(gy-24)*u*(1-u);
+  cx.fillStyle="#fff"; cx.beginPath(); cx.arc(bx,by,7,0,7); cx.fill();
+  cx.strokeStyle=gold; cx.lineWidth=2.5; cx.beginPath(); cx.arc(bx,by,7,0,7); cx.stroke();
+}
+
+/* ============================================================
+   Player — transport
+   ============================================================ */
+function updateTransport(){
+  const pct=100*P.t/CUR.duration;
+  $("#scrub-fill").style.width=pct+"%";
+  $("#scrub-head").style.left=pct+"%";
+  $("#t-now").textContent=fmt(P.t);
+  const sc=$("#scrubber");
+  sc.setAttribute("aria-valuenow",Math.round(P.t));
+  sc.setAttribute("aria-valuetext",fmt(P.t)+" of "+fmt(CUR.duration));
+}
+function play(){
+  if(P.modalOpen) return;
+  if(P.t>=CUR.duration) P.t=0;
+  P.playing=true;
+  $("#veil").style.display="none";
+  $("#btn-play").textContent="⏸";
+  updateAiStatus();
+}
+function pause(){
+  P.playing=false;
+  $("#veil").style.display="grid";
+  $("#btn-play").textContent="▶";
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  updateAiStatus();
+}
+function seek(t,{silent}={}){
+  P.t=Math.min(CUR.duration,Math.max(0,t));
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  curCap=-1;
+  renderSlide(true); renderCaption(); updateTransport(); renderRail();
+  if(!silent && !P.playing){ /* stay paused */ }
+}
+/* AI status chip on the video stage */
+function updateAiStatus(){
+  const chip=$("#ai-status"), txt=$("#ai-status-text");
+  if(!chip || P.reveal) return;
+  chip.classList.remove("found");
+  chip.classList.toggle("scanning", P.playing);
+  const ci=CUR.concepts.findIndex(c=>P.t>=c.start && P.t<c.cpTime);
+  txt.textContent = P.playing
+    ? (ci>=0 ? "AI · scanning — "+CUR.concepts[ci].title : "AI · scanning transcript & slides")
+    : "AI · paused";
+}
+
+function maybeTriggerCheckpoint(prev,now){
+  for(const c of CUR.concepts){
+    if(prev < c.cpTime && now >= c.cpTime){
+      const st=cpState(c.id);
+      if(st.status===null || st.status==="notAttempted" || P.rearmed.has(c.id)){
+        P.t=c.cpTime;
+        const retry=P.rearmed.has(c.id);
+        // "AI detected a concept" beat: pause, flash the status chip, then open the quiz
+        P.modalOpen=true; pause();
+        const chip=$("#ai-status"), txt=$("#ai-status-text");
+        if(chip){ P.reveal=true; chip.classList.add("found"); chip.classList.remove("scanning");
+          txt.textContent="◆ Checkpoint found — "+c.title; }
+        clearTimeout(P.cpTimer);
+        P.cpTimer=setTimeout(()=>{ P.reveal=false; openCheckpoint(c, retry); }, REDUCED?0:700);
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+let last=performance.now();
+function loop(now){
+  // clamp dt so a backgrounded tab (rAF suspended) can't fast-forward the lecture
+  const dt=Math.min((now-last)/1000,0.5); last=now;
+  if(P.playing && !P.modalOpen){
+    const prev=P.t;
+    P.t=Math.min(CUR.duration,P.t+dt*P.speed);
+    renderSlide(); renderCaption(); updateTransport();
+    const ci=CUR.concepts.findIndex(c=>P.t>=c.start && P.t<c.cpTime);
+    if(ci!==P.lastConcept){ P.lastConcept=ci; renderRail(); }
+    if(!maybeTriggerCheckpoint(prev,P.t) && P.t>=CUR.duration){
+      pause(); markNotAttempted();
+      if(!S.finished[S.wk]){ S.finished[S.wk]=true; save(); }
+      toast("Lecture complete — check My Progress for your report.");
+      renderRail();
+    }
+    if(!REDUCED){ arcPhase+=dt*0.55*P.speed; if(arcPhase>1.15)arcPhase=-0.05; }
+    if(CUR.slides[curSlide] && CUR.slides[curSlide].anim) drawArc();
+  }
+  requestAnimationFrame(loop);
+}
+
+$("#btn-play").addEventListener("click",()=>P.playing?pause():play());
+$("#btn-bigplay").addEventListener("click",()=>play());
+$("#btn-rw").addEventListener("click",()=>seek(P.t-10));
+$("#btn-ff").addEventListener("click",()=>seek(P.t+10));
+$("#echo-back").addEventListener("click",()=>toast("Demo only — this would return to the EchoVideo library."));
+$("#note-close").addEventListener("click",()=>$("#note-demo").remove());
+$("#vid2").addEventListener("click",()=>toast("The second camera stream isn't included in this demo."));
+$("#btn-speed").addEventListener("click",e=>{
+  const i=(SPEEDS.indexOf(P.speed)+1)%SPEEDS.length;
+  P.speed=SPEEDS[i]; e.currentTarget.textContent=P.speed+"x";
+  e.currentTarget.setAttribute("aria-label","Playback speed: "+P.speed+"x");
+});
+
+/* full screen — the quiz modal and toasts are re-hosted inside the
+   fullscreen element so checkpoints appear over the video itself */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+function toggleFullscreen(){
+  const wrap=$(".stage-wrap");
+  if(fsEl()){
+    (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    return;
+  }
+  const req=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
+  if(!req){ toast("Full screen isn't supported in this browser."); return; }
+  try{
+    const p=req.call(wrap);
+    if(p&&p.catch) p.catch(()=>toast("The browser blocked full screen — click the player first, then press F."));
+  }catch(e){}
+}
+function onFsChange(){
+  const fs=fsEl();
+  (fs||document.body).appendChild($("#modal-root"));
+  (fs||document.body).appendChild($("#toast"));
+  $("#btn-fs").setAttribute("aria-pressed",String(!!fs));
+  if(!fs) P.fsExitAt=performance.now();
+}
+document.addEventListener("fullscreenchange",onFsChange);
+document.addEventListener("webkitfullscreenchange",onFsChange);
+$("#btn-fs").addEventListener("click",toggleFullscreen);
+$("#btn-expand").addEventListener("click",toggleFullscreen);
+$("#btn-cc").addEventListener("click",e=>{
+  S.ccOn=!S.ccOn; e.currentTarget.setAttribute("aria-pressed",String(S.ccOn)); save(); renderCaption();
+});
+$("#btn-voice").addEventListener("click",e=>{
+  S.voiceOn=!S.voiceOn; e.currentTarget.setAttribute("aria-pressed",String(S.voiceOn)); save();
+  if(!S.voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  else toast("AI narration on — captions will be read aloud.");
+});
+$("#btn-nextcp").addEventListener("click",()=>{
+  const next=CUR.concepts.find(c=>{const s=cpState(c.id).status;
+    return c.cpTime>P.t+0.5 && (s===null||s==="notAttempted"||P.rearmed.has(c.id));});
+  if(next){ seek(next.cpTime-4); play(); toast("Jumping to “"+next.title+"” checkpoint…"); }
+  else toast("No unanswered checkpoints ahead — use the rail to retry any quiz.");
+});
+/* finishing a viewing session: checkpoints never reached are recorded as
+   "notAttempted" — kept distinct from an explicit "Skip for now" */
+function markNotAttempted(){
+  let changed=false;
+  CUR.concepts.forEach(c=>{ const st=cpState(c.id); if(st.status===null){ st.status="notAttempted"; changed=true; } });
+  if(changed) save();
+  return changed;
+}
+/* confirmation step before ending the session — cancelling resumes playback */
+function confirmFinish(){
+  if(P.modalOpen) return; // never over an open quiz
+  const wasPlaying=P.playing;
+  pause();
+  P.modalOpen=true;
+  const root=$("#modal-root");
+  root.innerHTML=`
+  <div class="modal-veil">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fin-head" style="width:min(480px,100%)">
+      <h2 id="fin-head" style="font-size:19px">Finish this lecture session?</h2>
+      <p style="margin:10px 0 16px;color:var(--ink-2)">You can view your summary now and return to skipped or unattempted checkpoints later.</p>
+      <div class="m-actions">
+        <button class="btn ghost" id="fin-cancel" aria-label="Continue watching the lecture">Continue lecture</button>
+        <button class="btn primary" id="fin-confirm" aria-label="Finish the session and open your progress summary">Finish &amp; view summary</button>
+      </div>
+    </div>
+  </div>`;
+  $("#fin-cancel").addEventListener("click",()=>{
+    root.innerHTML=""; P.modalOpen=false;
+    if(wasPlaying) play();
+    $("#btn-skipend").focus(); // return focus to the triggering control
+  });
+  $("#fin-confirm").addEventListener("click",()=>{
+    root.innerHTML=""; P.modalOpen=false;
+    finishSession();
+  });
+  $("#fin-cancel").focus();
+}
+function finishSession(){
+  pause(); seek(CUR.duration);
+  markNotAttempted();
+  S.finished[S.wk]=true; save();
+  const left=CUR.concepts.filter(c=>cpState(c.id).status==="notAttempted").length;
+  showView("progress");
+  const h=$("#progress-title"); if(h) h.focus(); // land keyboard users on the summary heading
+  toast(left
+    ? "Lecture finished — "+left+" checkpoint"+(left>1?"s":"")+" recorded as not attempted. Review them any time from this summary."
+    : "Lecture finished — here’s your progress summary.");
+}
+$("#btn-skipend").addEventListener("click",confirmFinish);
+
+function speak(text){
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=Math.min(2,0.95*P.speed); u.pitch=1;
+  speechSynthesis.speak(u);
+}
+
+/* scrubber interaction */
+(function(){
+  const sc=$("#scrubber");
+  const toTime=ev=>{
+    const r=sc.getBoundingClientRect();
+    const x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+    return CUR.duration*Math.min(1,Math.max(0,x/r.width));
+  };
+  let drag=false;
+  sc.addEventListener("pointerdown",ev=>{ drag=true; sc.setPointerCapture(ev.pointerId); seek(toTime(ev)); });
+  sc.addEventListener("pointermove",ev=>{ if(drag) seek(toTime(ev)); });
+  sc.addEventListener("pointerup",()=>drag=false);
+  sc.addEventListener("keydown",ev=>{
+    if(ev.key==="ArrowRight"){ seek(P.t+5); ev.preventDefault(); }
+    if(ev.key==="ArrowLeft"){ seek(P.t-5); ev.preventDefault(); }
+  });
+})();
+document.addEventListener("keydown",ev=>{
+  if(P.modalOpen){
+    if(ev.key==="Escape"){
+      // Esc while in full screen only exits full screen; it must not also skip the quiz
+      if(fsEl() || performance.now()-(P.fsExitAt||0)<350) return;
+      const skip=$("#m-skip"), cancel=$("#fin-cancel"), cont=$("#m-continue");
+      if(skip) skip.click(); else if(cancel) cancel.click(); else if(cont) cont.click();
+    }
+    return;
+  }
+  if(ev.target.matches("input,textarea,button")) return;
+  if(ev.target.id==="scrubber") return;
+  if(!$("#view-lecture").hidden){
+    if(ev.code==="Space"){ ev.preventDefault(); P.playing?pause():play(); }
+    if(ev.key==="ArrowRight") seek(P.t+5);
+    if(ev.key==="ArrowLeft") seek(P.t-5);
+    if(ev.key==="f"||ev.key==="F") toggleFullscreen();
+  }
+});
+/* keep Tab cycling inside whichever modal is open (quiz, feedback, confirmation, welcome) */
+document.addEventListener("keydown",ev=>{
+  if(ev.key!=="Tab"||!P.modalOpen) return;
+  const root=$("#modal-root");
+  if(!root||!root.firstElementChild) return;
+  const foc=Array.from(root.querySelectorAll('button,[href],input,textarea,[tabindex]:not([tabindex="-1"])'))
+    .filter(el=>!el.disabled&&el.offsetParent!==null);
+  if(!foc.length) return;
+  const first=foc[0], last=foc[foc.length-1], cur=document.activeElement;
+  if(ev.shiftKey&&(cur===first||!root.contains(cur))){ ev.preventDefault(); last.focus(); }
+  else if(!ev.shiftKey&&(cur===last||!root.contains(cur))){ ev.preventDefault(); first.focus(); }
+});
+/* polite screen-reader announcement (visually hidden live region) */
+function announce(msg){
+  const el=$("#sr-live"); if(!el) return;
+  el.textContent="";
+  setTimeout(()=>{ el.textContent=msg; },30);
+}
+/* after a modal closes, put keyboard focus back on the control that opened it —
+   rail and marker buttons are re-rendered on close, so fall back to their re-created twins */
+function restoreOpenerFocus(){
+  let el=P.openerEl; P.openerEl=null;
+  if(!el) return;
+  if(!document.contains(el)){
+    const d=el.dataset||{};
+    if(d.cp) el=$(`#markers [data-cp="${d.cp}"]`);
+    else if(d.retry) el=$(`#cp-list [data-retry="${d.retry}"]`);
+    else if(el.id) el=document.getElementById(el.id);
+    else el=null;
+  }
+  if(el&&document.contains(el)&&el.offsetParent!==null){ el.focus(); return; }
+  // opener gone or hidden (e.g. quiz opened from a My Progress button) — land on the player
+  const bp=$("#btn-play");
+  if(bp&&!$("#view-lecture").hidden) bp.focus();
+}
+
+/* timeline markers + rail */
+function renderMarkers(){
+  $("#markers").innerHTML = CUR.concepts.map(c=>{
+    const st=S.cps[c.id];
+    let cls="";
+    if(st&&st.status==="correct") cls="done";
+    else if(st&&st.status==="incorrect") cls="wrong";
+    else if(st&&st.status==="skipped") cls="skip";
+    else if(st&&st.status==="notAttempted") cls="na";
+    const stWord=cls==="done"?"correct":cls==="wrong"?"needs review":cls==="skip"?"skipped":cls==="na"?"not attempted":"not answered yet";
+    return `<button class="cp-marker ${cls}" style="left:${100*c.cpTime/CUR.duration}%" data-cp="${c.id}"
+      title="${esc(c.title)} · ${fmt(c.cpTime)} — ${stWord}" aria-label="Checkpoint: ${esc(c.title)} — ${stWord}"></button>`;
+  }).join("");
+  $$("#markers .cp-marker").forEach(m=>{
+    // stop the scrubber's pointerdown seek from rebuilding the markers mid-click
+    m.addEventListener("pointerdown",ev=>ev.stopPropagation());
+    m.addEventListener("click",ev=>{
+      ev.stopPropagation();
+      P.openerEl=ev.currentTarget; // captured before seek() re-renders the markers
+      const c=CUR.concepts.find(x=>x.id===m.dataset.cp);
+      const st=cpState(c.id).status;
+      pause(); seek(c.cpTime); openCheckpoint(c, st==="correct"||st==="incorrect");
+    });
+  });
+}
+function renderRail(){
+  const list=$("#cp-list");
+  list.innerHTML = CUR.concepts.map((c,i)=>{
+    const st=S.cps[c.id];
+    const stat=st?st.status:null;
+    let chip='<span class="chip pending">Not reached</span>', sub="Quiz waiting at "+fmt(c.cpTime);
+    if(stat===null||stat===undefined){
+      if(P.t>=c.cpTime){ chip='<span class="chip ready">Ready</span>'; sub="Reached — take the quiz any time"; }
+      else if(P.t>=c.start) chip='<span class="chip now">Teaching now</span>';
+    }
+    else if(stat==="correct"){ chip='<span class="chip correct">✓ Correct</span>'; sub="+"+st.pts+" pts"; }
+    else if(stat==="incorrect"){ chip='<span class="chip wrong">✗ Review</span>'; sub="Feedback & resources saved"; }
+    else if(stat==="skipped"){ chip='<span class="chip skipped">Skipped</span>'; sub="You can take it any time"; }
+    else if(stat==="notAttempted"){ chip='<span class="chip skipped">Not attempted</span>'; sub="Session finished before this quiz — take it any time"; }
+    const retry = `<button class="retry" data-retry="${c.id}">${stat==="correct"?"Review":stat==="incorrect"?"Retry quiz":"Take quiz"}</button>`;
+    return `<div class="cp-item">
+      <button class="ts" data-seek="${c.start}" title="Jump to where this concept is taught" aria-label="Open Week ${CUR.week} at ${ariaTime(c.start)}: ${esc(c.title)}">${fmt(c.start)}</button>
+      <div><div class="nm">${i+1}. ${esc(c.title)}</div><div class="st">${sub} ${retry?"· ":""}${retry}</div></div>
+      ${chip}
+    </div>`;
+  }).join("");
+  $$("#cp-list [data-seek]").forEach(b=>b.addEventListener("click",()=>{
+    gotoWeekTime(S.wk, parseFloat(b.dataset.seek));
+  }));
+  $$("#cp-list [data-retry]").forEach(b=>b.addEventListener("click",()=>{
+    P.openerEl=b;
+    const c=CUR.concepts.find(x=>x.id===b.dataset.retry);
+    const st=cpState(c.id).status;
+    pause(); openCheckpoint(c, st==="correct"||st==="incorrect");
+  }));
+  const n=doneCount(), total=CUR.concepts.length;
+  $("#rail-count").textContent=n+"/"+total;
+  $("#rail-bar").style.width=(100*n/total)+"%";
+  renderMarkers();
+  renderWeekChrome();
+  $("#hud-points").textContent=S.points.toLocaleString();
+  $("#t-total").textContent=fmt(CUR.duration);
+  const ft=firstTryStats();
+  $("#rs-pts").textContent=S.points.toLocaleString();
+  $("#rs-acc").textContent=ft.pct===null?"—":ft.pct+"%";
+  $("#rs-str").textContent=S.streak;
+  updateAiStatus();
+}
+
+/* ============================================================
+   Checkpoint modal
+   ============================================================ */
+let mCp=null, mConcept=null, mRetry=false;
+
+function qInputHTML(q,idPrefix){
+  if(q.type==="mcq"){
+    return `<div class="opts" role="radiogroup" aria-label="Answer options">`+q.options.map((o,i)=>
+      `<button class="opt" role="radio" aria-checked="false" data-opt="${i}">
+        <span class="k">${String.fromCharCode(65+i)}</span><span>${esc(o)}</span></button>`).join("")+`</div>`;
+  }
+  if(q.type==="blank")
+    return `<div class="answer-row"><input type="text" id="${idPrefix}-in" aria-label="Your answer" placeholder="${esc(q.placeholder||"your answer…")}" autocomplete="off"></div>`;
+  if(q.type==="calc")
+    return `<div class="answer-row"><input type="text" id="${idPrefix}-in" inputmode="decimal" aria-label="Your answer${q.unit?" in "+esc(q.unit):""}" placeholder="${esc(q.placeholder||"number…")}" autocomplete="off">
+      <span class="unit-hint">${esc(q.unit||"")}</span></div>`;
+  if(q.type==="short")
+    return `<textarea class="short" id="${idPrefix}-in" aria-label="Your short answer, one or two sentences" placeholder="Write one or two sentences…"></textarea>`;
+  return "";
+}
+function gradeAnswer(q,root,idPrefix){
+  if(q.type==="mcq"){
+    const sel=root.querySelector('.opt[aria-checked="true"]');
+    if(!sel) return null;
+    return {correct: +sel.dataset.opt===q.answer, given:q.options[+sel.dataset.opt], selIdx:+sel.dataset.opt};
+  }
+  const inp=root.querySelector("#"+idPrefix+"-in");
+  if(!inp) return null;
+  const raw=inp.value.trim();
+  if(!raw) return null;
+  if(q.type==="blank"){
+    const norm=raw.toLowerCase().replace(/[^a-z\s]/g,"").replace(/\s+/g," ").trim();
+    const negated=/\b(not|never|no|isnt|doesnt|wont|cant)\b/.test(norm);
+    return {correct:q.accept.some(a=>norm===a||(!negated&&norm.includes(a))), given:raw};
+  }
+  if(q.type==="calc"){
+    const num=parseFloat(raw.replace(/[^\d.\-]/g,""));
+    if(isNaN(num)) return {correct:false, given:raw};
+    return {correct:Math.abs(num-q.answer)<=(q.tol||0.01), given:raw};
+  }
+  if(q.type==="short"){
+    const low=raw.toLowerCase();
+    const hits=q.keywords.filter(k=>low.includes(k)).length;
+    return {correct:hits>=(q.need||2), given:raw, hits};
+  }
+  return null;
+}
+function wireOpts(root){
+  const opts=Array.from(root.querySelectorAll(".opt"));
+  opts.forEach((o,i)=>{
+    o.addEventListener("click",()=>{
+      opts.forEach(x=>x.setAttribute("aria-checked","false"));
+      o.setAttribute("aria-checked","true");
+    });
+    o.addEventListener("keydown",e=>{
+      let j=null;
+      if(e.key==="ArrowDown"||e.key==="ArrowRight") j=(i+1)%opts.length;
+      else if(e.key==="ArrowUp"||e.key==="ArrowLeft") j=(i+opts.length-1)%opts.length;
+      if(j!==null){ e.preventDefault(); opts[j].focus(); opts[j].click(); }
+    });
+  });
+}
+
+function openCheckpoint(concept,isRetry){
+  const cp=CUR.checkpoints[concept.id];
+  if(!cp){ P.modalOpen=false; return; } // stale trigger from another week (e.g. after a reset)
+  mCp=cp; mConcept=concept; mRetry=!!isRetry;
+  // remember what opened the quiz so focus can return there on close; callers that
+  // re-render or hide their own button (markers, rail, review) set P.openerEl first
+  const ae=document.activeElement;
+  if(ae instanceof HTMLElement && ae!==document.body) P.openerEl=ae;
+  P.modalOpen=true; pause();
+  P.cpOpenedAt=performance.now();
+  const root=$("#modal-root");
+  root.innerHTML=`
+  <div class="modal-veil" id="mveil">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Checkpoint quiz">
+      <div class="m-head">
+        <span class="diamond"></span>
+        <div>
+          <div class="m-kind">${esc(cp.kind)} · ${esc(cp.typeLabel)}${mRetry?" · retry (half points)":""}</div>
+          <h2>${esc(mConcept.title)}</h2>
+          <div class="m-outcome">Learning outcome: ${esc(cp.outcome)}</div>
+        </div>
+        <span class="m-ts">⏱ ${fmt(mConcept.cpTime)} in lecture</span>
+      </div>
+      <p class="prompt">${esc(cp.q.prompt)}</p>
+      <div id="m-q">${qInputHTML(cp.q,"main")}</div>
+      <div class="m-actions">
+        <button class="btn primary" id="m-submit">Check my answer</button>
+        <button class="btn ghost" id="m-skip">Skip for now</button>
+      </div>
+      <div class="m-foot">The AI placed this checkpoint because the concept “${esc(mConcept.title)}” finished at ${fmt(mConcept.cpTime)}.
+      Answering is optional and never affects your grades.</div>
+    </div>
+  </div>`;
+  wireOpts(root);
+  const inp=root.querySelector("#main-in");
+  if(inp){ inp.focus(); inp.addEventListener("keydown",e=>{ if(e.key==="Enter"&&inp.tagName!=="TEXTAREA"){e.preventDefault();submitMain();} }); }
+  else{ const fo=root.querySelector(".opt"); if(fo) fo.focus(); }
+  $("#m-submit").addEventListener("click",submitMain);
+  $("#m-skip").addEventListener("click",()=>{
+    const st=cpState(mConcept.id);
+    // an explicit skip only ever upgrades an unanswered state — never a correct/incorrect result
+    if(st.status===null||st.status==="notAttempted"){ st.status="skipped"; if(st.firstTry===undefined||st.firstTry===null) st.firstTry=null; }
+    save(); closeModal(true);
+    toast("Checkpoint skipped — retake it any time from the rail.");
+  });
+}
+
+function submitMain(){
+  const root=$("#modal-root");
+  const res=gradeAnswer(mCp.q,root,"main");
+  if(!res){ toast("Choose or type an answer first (or press Skip)."); return; }
+  const st=cpState(mConcept.id);
+  st.tries++;
+  const answerSecs=(performance.now()-P.cpOpenedAt)/1000;
+  let pts=0;
+  const firstAttempt = st.firstTry===null||st.firstTry===undefined;
+  const alreadyCorrect = st.status==="correct";
+  if(firstAttempt) st.firstTry=res.correct;
+  if(res.correct){
+    pts=alreadyCorrect?0:(mRetry?50:100);
+    if(!mRetry && !alreadyCorrect){ if(answerSecs<20)pts+=50; else if(answerSecs<40)pts+=25; }
+    st.status="correct"; st.pts=(st.pts||0)+pts; S.points+=pts;
+    S.streak=firstAttempt?S.streak+1:S.streak; S.bestStreak=Math.max(S.bestStreak,S.streak);
+  }else{
+    // a wrong answer while reviewing an already-correct checkpoint must not demote it
+    if(!alreadyCorrect) st.status="incorrect";
+    if(firstAttempt) S.streak=0;
+  }
+  P.rearmed.delete(mConcept.id);
+  save();
+  showFeedback(res,pts,answerSecs);
+}
+
+/* Save a checkpoint's Take Note to My Progress. One note per checkpoint —
+   cpId is unique across weeks (c1–c5 / w2c1–w2c5), so this also blocks
+   cross-week collisions. Returns false when the note already exists. */
+function addNote(concept,cp){
+  if(S.notes.some(n=>n.cpId===concept.id)) return false;
+  S.notes.push({cpId:concept.id, wk:S.wk, time:cp.timestamp, title:cp.conceptTitle, text:cp.takeNote});
+  save();
+  return true;
+}
+
+function showFeedback(res,pts,secs){
+  const root=$("#modal-root");
+  const cp=mCp, concept=mConcept;
+  const q=cp.q;
+  const noteSaved=S.notes.some(n=>n.cpId===concept.id);
+  let answerLine="";
+  if(q.type==="mcq") answerLine=`Correct answer: <b>${esc(q.options[q.answer])}</b>`;
+  else if(q.type==="blank") answerLine=`Expected: <b>${esc(q.accept[0])}</b>`;
+  else if(q.type==="calc") answerLine=`Correct answer: <b>${q.answer} ${esc(q.unit||"")}</b>`;
+  else if(q.type==="short") answerLine=`Model answer: <b>${esc(q.model)}</b>`;
+
+  const okBadge=res.correct
+    ? `<div class="verdict ok" id="m-verdict" tabindex="-1">✓ Correct${q.type==="short"?" — good reasoning":""}<span class="pts">+${pts} pts${secs<20&&pts>100?" (fast!)":""}</span></div>`
+    : `<div class="verdict no" id="m-verdict" tabindex="-1">✗ Not quite — let’s fix it now, while it’s fresh<span class="pts">+0 pts</span></div>`;
+
+  const followHTML = !res.correct && cp.followUp ? `
+    <div class="followup" id="fu-box">
+      <div class="lbl">Adaptive follow-up · easier question (+50)</div>
+      <p class="prompt">${esc(cp.followUp.prompt)}</p>
+      <div id="fu-q">${qInputHTML(cp.followUp,"fu")}</div>
+      <div class="m-actions"><button class="btn primary" id="fu-submit">Check follow-up</button></div>
+      <div id="fu-result"></div>
+    </div>` : "";
+
+  const chBtn = res.correct && cp.challenge && cpState(concept.id).challenge!=="correct"
+    ? `<button class="btn ghost" id="ch-open">Try the challenge question (+150)</button>` : "";
+
+  root.querySelector(".modal").innerHTML=`
+    <div class="m-head">
+      <span class="diamond"></span>
+      <div>
+        <div class="m-kind">${esc(cp.kind)} · feedback</div>
+        <h2>${esc(concept.title)}</h2>
+      </div>
+      <span class="m-ts">⏱ ${fmt(concept.cpTime)} in lecture</span>
+    </div>
+    ${okBadge}
+    <div class="fb-block">
+      <div class="lbl">${res.correct?"Why that’s right":"What went wrong"}</div>
+      <p>${res.correct?"":"Your answer: <b>"+esc(res.given)+"</b>. "}${answerLine}</p>
+      <p style="margin-top:6px">${esc(cp.explanation)}</p>
+    </div>
+    <div class="fb-block note" role="group" aria-labelledby="tn-lbl">
+      <div class="lbl" id="tn-lbl">📝 Take Note</div>
+      <p>${esc(cp.takeNote)}</p>
+      <div style="margin-top:9px">
+        <button class="btn ghost mini" id="tn-save" ${noteSaved?"disabled":""}
+          aria-label="${noteSaved?"This note is already saved to My Progress":"Save this note to My Progress"}">${noteSaved?"✓ Saved to my notes":"Save to my notes"}</button>
+      </div>
+    </div>
+    ${res.correct?"":`
+    <div class="fb-block">
+      <div class="lbl">Extra help</div>
+      <div class="res-links">
+        ${cp.recommendedResources.map(r=>`<a href="${r.url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.label)} — opens in a new tab"><span class="tag">${esc(r.tag)}</span><span>${esc(r.label)} ↗</span></a>`).join("")}
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:8px">External resources open in a new tab.</p>
+    </div>`}
+    ${followHTML}
+    <div id="ch-slot"></div>
+    <div class="m-actions">
+      <button class="btn ghost" id="m-rewatch" aria-label="Open Week ${CUR.week} at ${ariaTime(cp.timestamp)}: ${esc(concept.title)}">◂ Return to explanation (${fmt(cp.timestamp)})</button>
+      ${chBtn}
+      <button class="btn primary" id="m-continue">Continue lecture ▸</button>
+    </div>`;
+  $("#m-continue").addEventListener("click",()=>closeModal(true));
+  const tn=$("#tn-save");
+  if(tn) tn.addEventListener("click",()=>{
+    addNote(concept,cp); // no-op (returns false) if it already exists
+    tn.textContent="✓ Saved to my notes";
+    tn.disabled=true;
+    tn.setAttribute("aria-label","This note is already saved to My Progress");
+    $("#m-continue").focus();
+    toast("Saved to your notes — find it under My Progress.");
+  });
+  const rw=$("#m-rewatch");
+  if(rw) rw.addEventListener("click",()=>{
+    // re-arm the quiz only when there's something left to fix — a correct
+    // checkpoint stays answered, so rewatching won't re-open it
+    const rearm=cpState(concept.id).status!=="correct";
+    if(rearm) P.rearmed.add(concept.id);
+    closeModal(false);
+    gotoWeekTime(S.wk, cp.timestamp);
+    toast(rearm
+      ? "Rewatching “"+concept.title+"” — the quiz will pop up again after."
+      : "Rewatching “"+concept.title+"”.");
+  });
+  const fu=$("#fu-submit");
+  if(fu){
+    wireOpts($("#fu-box"));
+    const fin=$("#fu-in"); if(fin) fin.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();fu.click();}});
+    fu.addEventListener("click",()=>{
+      const r=gradeAnswer(cp.followUp,$("#fu-box"),"fu");
+      if(!r){ toast("Answer the follow-up first."); return; }
+      const st=cpState(concept.id);
+      const fuPrior=st.followUp;
+      st.followUp=r.correct?"correct":"wrong";
+      let msg;
+      if(r.correct){ const pay=fuPrior==="correct"?0:50; S.points+=pay; st.pts=(st.pts||0)+pay; msg=`<div class="verdict ok" style="margin-top:10px">✓ Follow-up correct — the idea has landed<span class="pts">+${pay} pts</span></div>`; }
+      else{
+        const fq=cp.followUp;
+        const right=fq.type==="mcq"?fq.options[fq.answer]:fq.answer+" "+(fq.unit||"");
+        msg=`<div class="verdict no" style="margin-top:10px">✗ Still tricky — correct answer: ${esc(String(right))}. Use the resources above, then rewatch.<span class="pts">+0</span></div>`;
+      }
+      $("#fu-result").innerHTML=msg;
+      fu.disabled=true; save(); renderRail();
+    });
+  }
+  const ch=$("#ch-open");
+  if(ch) ch.addEventListener("click",()=>{
+    ch.remove();
+    $("#ch-slot").innerHTML=`
+      <div class="followup" id="ch-box" style="border-color:var(--blue)">
+        <div class="lbl" style="color:var(--blue)">Adaptive challenge · advanced (+150)</div>
+        <p class="prompt">${esc(cp.challenge.prompt)}</p>
+        <div>${qInputHTML(cp.challenge,"ch")}</div>
+        <div class="m-actions"><button class="btn primary" id="ch-submit">Check challenge</button></div>
+        <div id="ch-result"></div>
+      </div>`;
+    wireOpts($("#ch-box"));
+    const cin=$("#ch-in"); if(cin){ cin.focus(); cin.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#ch-submit").click();}}); }
+    $("#ch-submit").addEventListener("click",()=>{
+      const r=gradeAnswer(cp.challenge,$("#ch-box"),"ch");
+      if(!r){ toast("Answer the challenge first."); return; }
+      const st=cpState(concept.id);
+      const chPrior=st.challenge;
+      st.challenge=r.correct?"correct":"wrong";
+      let msg;
+      if(r.correct){ const pay=chPrior==="correct"?0:150; S.points+=pay; st.pts=(st.pts||0)+pay;
+        msg=`<div class="verdict ok" style="margin-top:10px">★ Challenge conquered<span class="pts">+${pay} pts</span></div>`; }
+      else{
+        const cq=cp.challenge;
+        const right=cq.type==="mcq"?cq.options[cq.answer]:cq.answer+" "+(cq.unit||"");
+        msg=`<div class="verdict no" style="margin-top:10px">✗ Correct answer: ${esc(String(right))}. ${esc(cq.explain||"")}<span class="pts">+0</span></div>`;
+      }
+      $("#ch-result").innerHTML=msg;
+      $("#ch-submit").disabled=true; save(); renderRail();
+    });
+  });
+  announce(res.correct
+    ? "Correct. "+pts+" points earned. Feedback panel is open."
+    : "Not quite right. Feedback, resources and an easier follow-up question are shown.");
+  const v=$("#m-verdict"); if(v) v.focus();
+  renderRail();
+}
+
+function closeModal(resume){
+  $("#modal-root").innerHTML="";
+  P.modalOpen=false;
+  renderRail();
+  restoreOpenerFocus();
+  if(resume){
+    // Only nudge past the checkpoint if we're sitting on it (a natural trigger);
+    // reviewing an old quiz from the rail shouldn't teleport the playhead.
+    if(mConcept && Math.abs(P.t-mConcept.cpTime)<2) P.t=Math.min(CUR.duration,mConcept.cpTime+0.5);
+    play();
+  }
+}
+
+/* ============================================================
+   Progress view
+   ============================================================ */
+/* cross-week helpers */
+function weakFor(i){
+  return WEEKS[i].concepts.filter(c=>{const st=S.cps[c.id]; return st&&(st.status==="incorrect"||st.status==="skipped"||st.firstTry===false);});
+}
+function allWeak(){ return WEEKS.flatMap((w,i)=>weakFor(i).map(c=>({wk:i,c}))); }
+/* one <li> per week — completion and first-try accuracy (shared by the recap and both emails) */
+function weekSummaryLis(){
+  return WEEKS.map((W,i)=>{const s=ftStatsFor(i);
+    return `<li>Week ${W.week} (“${esc(W.title)}”): <b>${weekDone(i)} / ${W.concepts.length}</b> checkpoints · first-try accuracy <b>${s.pct===null?"—":s.pct+"%"}</b></li>`;}).join("");
+}
+function ftStatsFor(i){
+  let a=0,n=0;
+  WEEKS[i].concepts.forEach(c=>{const st=S.cps[c.id]; if(st&&st.firstTry!==null&&st.firstTry!==undefined){n++; if(st.firstTry)a++;}});
+  return {answered:n, correct:a, pct:n? Math.round(100*a/n):null};
+}
+function overallFt(){
+  let a=0,n=0;
+  WEEKS.forEach((w,i)=>{const s=ftStatsFor(i); a+=s.correct; n+=s.answered;});
+  return {answered:n, correct:a, pct:n? Math.round(100*a/n):null};
+}
+function totalCps(){ return WEEKS.reduce((a,w)=>a+w.concepts.length,0); }
+function classAvgAcc(){
+  const all=WEEKS.flatMap(w=>w.cohort.map(c=>c.acc));
+  return Math.round(all.reduce((a,b)=>a+b,0)/all.length);
+}
+function compareLine(){
+  const you=overallFt().pct, avg=classAvgAcc();
+  return you===null ? "Complete some checkpoints to unlock your cohort comparison."
+    : you>=avg ? `You’re tracking <b>${you-avg} points above</b> the class average first-try accuracy (${avg}%). Keep it up.`
+    : `You’re currently <b>${avg-you} points below</b> the class average first-try accuracy (${avg}%) — very fixable with targeted rewatching.`;
+}
+function wireWeekSeeks(scopeSel){
+  $$(scopeSel+" [data-seek]").forEach(b=>b.addEventListener("click",()=>{
+    gotoWeekTime(parseInt(b.dataset.wk||"0",10), parseFloat(b.dataset.seek));
+  }));
+}
+
+function renderProgress(){
+  const ft=overallFt();
+  const weak=allWeak();
+  /* per-status lists ({wk,c}) and counts across both weeks */
+  const byStatus=s=>WEEKS.flatMap((w,i)=>w.concepts
+    .filter(c=>{const st=S.cps[c.id]; return st&&st.status===s;})
+    .map(c=>({wk:i,c})));
+  const skippedCps=byStatus("skipped"), naCps=byStatus("notAttempted");
+  const skippedN=skippedCps.length, naN=naCps.length;
+  const correctN=byStatus("correct").length, incorrectN=byStatus("incorrect").length;
+  const attempted=correctN+incorrectN;
+  const weakest=weak.length?weak.map(w=>`Wk ${WEEKS[w.wk].week} · ${w.c.title}`).join(", "):null;
+  const done=WEEKS.reduce((a,w,i)=>a+weekDone(i),0);
+  $("#prog-tiles").innerHTML=`
+    <div class="tile"><div class="lbl">Checkpoint points</div><div class="val">${S.points.toLocaleString()}</div><div class="sub">best streak ${S.bestStreak} in a row</div></div>
+    <div class="tile"><div class="lbl">Checkpoints attempted</div><div class="val">${attempted}<span class="u"> / ${totalCps()}</span></div><div class="sub">${correctN} correct · ${incorrectN} incorrect</div></div>
+    <div class="tile"><div class="lbl">Open to review</div><div class="val">${skippedN+naN}</div><div class="sub">${skippedN} skipped · ${naN} not attempted</div></div>
+    <div class="tile"><div class="lbl">First-try accuracy</div><div class="val">${ft.pct===null?"—":ft.pct+"<span class='u'>%</span>"}</div><div class="sub">${ft.answered? ft.correct+" of "+ft.answered+" answered":"answer a checkpoint to begin"}</div></div>
+    <div class="tile"><div class="lbl">Focus next</div><div class="val" style="font-size:15px;line-height:1.35">${weakest?esc(weakest):"Nothing yet 🎉"}</div><div class="sub">${weakest?"from your wrong / skipped checkpoints":"no weak topics detected"}</div></div>`;
+
+  $("#viz-progress").innerHTML = WEEKS.map((W,wi)=>`
+    <div class="viz-title" ${wi?'style="margin-top:16px"':""}>Week ${W.week} — ${esc(W.title)}</div>
+    <div class="viz-sub">Bars: class average (n = ${W.cohortN}, simulated). Mark on the left: your own first try — ✓ correct, ✗ missed, · not attempted.</div>
+    ${W.concepts.map((c,i)=>{
+      const st=S.cps[c.id];
+      let mk='<span class="mark-you na" title="Not attempted yet">·</span>';
+      if(st&&st.firstTry===true) mk='<span class="mark-you ok" title="You got this first try">✓</span>';
+      else if(st&&st.firstTry===false) mk='<span class="mark-you no" title="You missed this first try">✗</span>';
+      return `<div class="bar-row" data-tip="${esc(c.title)} — class first-try accuracy ${W.cohort[i].acc}%.${st&&st.firstTry===false?" You missed this one — worth a rewatch.":""}">
+        <div class="rl">${mk}<span>${esc(c.title)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${W.cohort[i].acc}%"></div></div>
+        <div class="vv">${W.cohort[i].acc}%</div>
+      </div>`;
+    }).join("")}`).join("")+`
+    <div class="baseline">0–100% of students correct on their first attempt</div>`;
+
+  const weakItems = weak.map(({wk,c})=>{
+    const cp=WEEKS[wk].checkpoints[c.id];
+    return `<div class="note-item">
+      <button class="ts" data-wk="${wk}" data-seek="${c.start}" title="Rewatch in the Week ${WEEKS[wk].week} recording" aria-label="Open Week ${WEEKS[wk].week} at ${ariaTime(c.start)}: ${esc(c.title)}">▶ Wk ${WEEKS[wk].week} · ${fmt(c.start)}</button>
+      <div class="tx"><b>${esc(c.title)}</b>
+      <p>${esc(cp.note)}</p>
+      <p style="margin-top:4px">${cp.resources.map(r=>`<a href="${r.url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.label)} — opens in a new tab">${esc(r.label)} ↗</a>`).join(" · ")}</p></div>
+    </div>`;
+  }).join("");
+  $("#recap-student").innerHTML=`
+    <p>The live version of your progress emails — everything below updates as you answer checkpoints in either week.</p>
+    <h4>Performance so far</h4>
+    <ul>
+      ${weekSummaryLis()}
+      <li>Points: <b>${S.points.toLocaleString()}</b> · best streak: <b>${S.bestStreak}</b></li>
+    </ul>
+    <div class="compare">${compareLine()}</div>
+    <h4>Work on &amp; review</h4>
+    <div class="m-actions" style="margin:2px 0 10px" role="group" aria-label="Review and navigation actions">
+      ${skippedN?`<button class="btn ghost mini" id="review-skipped" title="Opens your next skipped checkpoint in the lecture player" aria-label="Review skipped checkpoints, ${skippedN} remaining">◆ Review skipped checkpoints (${skippedN})</button>`:""}
+      ${naN?`<button class="btn ghost mini" id="review-na" title="Opens your next not-attempted checkpoint in the lecture player" aria-label="Review not-attempted checkpoints, ${naN} remaining">◆ Review not-attempted checkpoints (${naN})</button>`:""}
+      <button class="btn ghost mini" id="return-lecture" aria-label="Return to the lecture player">◂ Return to lecture</button>
+    </div>
+    ${weak.length?weakItems+`<p style="font-size:11.5px;color:var(--muted);margin-top:8px">External resources open in a new tab.</p>`:`<div class="all-good">✓ No weak topics detected yet — miss or skip a checkpoint and it lands here with rewatch links and resources.</div>`}
+    <h4>Suggested plan</h4>
+    <ul>
+      <li>Jump to each timestamp above and rewatch the explanation (one click).</li>
+      <li>Retry wrong or skipped checkpoints — retries earn half points and rebuild your streak.</li>
+      <li>Try the challenge questions you skipped for exam-style practice.</li>
+    </ul>`;
+
+  $("#notes-list").innerHTML = S.notes.length ? S.notes.map(n=>`
+    <div class="note-item">
+      <button class="ts" data-wk="${n.wk||0}" data-seek="${n.time}" title="Rewatch in the Week ${WEEKS[n.wk||0].week} recording" aria-label="Open Week ${WEEKS[n.wk||0].week} at ${ariaTime(n.time)}: ${esc(n.title)}">▶ Wk ${WEEKS[n.wk||0].week} · ${fmt(n.time)}</button>
+      <div class="tx"><b>${esc(n.title)}</b><p>${esc(n.text)}</p></div>
+    </div>`).join("") : `<p class="empty">Answer a checkpoint and press “Save to my notes” on its Take Note card — it appears here, pinned to the lecture timestamp.</p>`;
+
+  /* review actions: switch to the right week, jump to the checkpoint's timestamp, open its quiz */
+  const reviewFirst=list=>{
+    if(!list.length) return;
+    P.openerEl=null; // the progress button will be hidden — closing falls back to the player
+    const first=list[0];
+    if(first.wk!==S.wk) switchWeek(first.wk,{quiet:true});
+    showView("lecture");
+    pause(); seek(first.c.cpTime);
+    openCheckpoint(first.c,false);
+  };
+  const rs=$("#review-skipped");
+  if(rs) rs.addEventListener("click",()=>reviewFirst(skippedCps));
+  const rn=$("#review-na");
+  if(rn) rn.addEventListener("click",()=>reviewFirst(naCps));
+  $("#return-lecture").addEventListener("click",()=>showView("lecture"));
+  wireWeekSeeks("#view-progress");
+  renderEmail(emailWeek);
+}
+
+let emailWeek=5;
+$("#seg-w5").addEventListener("click",()=>{emailWeek=5;$("#seg-w5").setAttribute("aria-pressed","true");$("#seg-w12").setAttribute("aria-pressed","false");renderEmail(5);});
+$("#seg-w12").addEventListener("click",()=>{emailWeek=12;$("#seg-w12").setAttribute("aria-pressed","true");$("#seg-w5").setAttribute("aria-pressed","false");renderEmail(12);});
+
+function renderEmail(week){
+  const name=S.name||"there";
+  const weak=allWeak();
+  const you=overallFt().pct;
+  const goal=week===5?"your mid-semester test":"your final exam";
+  $("#email-preview").innerHTML=`
+  <div class="email">
+    <div class="e-head">
+      <div><span class="k">From</span><span class="v">Cognivue &lt;checkpoints@cognivue.app&gt;</span></div>
+      <div><span class="k">To</span><span class="v">${esc(name)} &lt;student@curtin.edu.au&gt;</span></div>
+      <div><span class="k">Subject</span><span class="v">Week ${week} progress — PHYS1001, ready for ${goal}</span></div>
+    </div>
+    <div class="e-body">
+      <p>Hi ${esc(name)},</p>
+      <h4>Your checkpoint performance so far</h4>
+      <ul>
+        ${weekSummaryLis()}
+        <li>Total points: <b>${S.points.toLocaleString()}</b></li>
+        <li>Cohort comparison: ${compareLine()}</li>
+      </ul>
+      <h4>Topics to revise before ${goal}</h4>
+      ${weak.length?`<ul>${weak.map(({wk,c})=>`<li><b>${esc(c.title)}</b> — rewatch at ${fmt(c.start)} in the Week ${WEEKS[wk].week} recording (“${esc(WEEKS[wk].title)}”), then retry the checkpoint.</li>`).join("")}</ul>`
+        :`<p>No weak topics detected yet — revise by skimming your checkpoint notes and retrying quizzes at 2× speed.</p>`}
+      <h4>Suggested plan</h4>
+      <ul>
+        <li>Jump to each timestamp above (one click from “My Progress”).</li>
+        <li>Retry wrong or skipped checkpoints — retries earn half points and rebuild your streak.</li>
+        ${week===12?"<li>Re-do every challenge question — they’re written at exam level.</li>":"<li>Try the challenge questions you skipped for exam-style practice.</li>"}
+      </ul>
+      <p class="sig">Sent automatically in Week ${week}. You can switch these emails off in the extension settings.</p>
+    </div>
+  </div>`;
+}
+/* ============================================================
+   Leaderboard
+   ============================================================ */
+function renderBoard(){
+  const rows=[...BOARD_BASE.map(([n,p])=>({name:n,pts:p,you:false})),{name:(S.name||"You"),pts:S.points,you:true}]
+    .sort((a,b)=>b.pts-a.pts);
+  const medals=["🥇","🥈","🥉"];
+  const myRank=rows.findIndex(r=>r.you)+1;
+  const answered=WEEKS.reduce((a,w,i)=>a+weekDone(i),0);
+  $("#board-private").innerHTML=`🔒 <b>Private to you</b> — rank <b>#${myRank}</b> of ${rows.length} · <b>${S.points.toLocaleString()}</b> pts · <b>${answered}/${totalCps()}</b> checkpoints answered. Classmates cannot see this line.`;
+  $("#podium").innerHTML=rows.slice(0,3).map((r,i)=>`
+    <div class="pod ${i===0?"first":""}">
+      ${r.you?'<span class="you-flag you-tag">YOU</span>':""}
+      <div class="medal">${medals[i]}</div>
+      <div class="nm">${esc(r.name)}</div>
+      <div class="pts">${r.pts.toLocaleString()} pts</div>
+    </div>`).join("");
+  $("#board-table").innerHTML=`
+    <tr><th>#</th><th>Student</th><th class="num">Points</th></tr>
+    ${rows.map((r,i)=>`<tr class="${r.you?"you":""}">
+      <td class="num">${i+1}</td>
+      <td>${r.you?esc(r.name)+'<span class="you-tag">YOU</span>':(i<3?esc(r.name):"Anonymous student")}</td>
+      <td class="num">${r.pts.toLocaleString()}</td></tr>`).join("")}`;
+}
+
+/* ============================================================
+   Lecturer view
+   ============================================================ */
+/* fold the live user into the simulated cohort of the selected week */
+let lectWk=0;
+function setLectWeek(i){
+  lectWk=i;
+  $("#lect-w1").setAttribute("aria-pressed",String(i===0));
+  $("#lect-w2").setAttribute("aria-pressed",String(i===1));
+  renderLecturer();
+}
+$("#lect-w1").addEventListener("click",()=>setLectWeek(0));
+$("#lect-w2").addEventListener("click",()=>setLectWeek(1));
+
+function lecturerRows(wi){
+  const W=WEEKS[wi];
+  return W.concepts.map((c,i)=>{
+    const st=S.cps[c.id];
+    let wrongN=Math.round(W.cohortN*(100-W.cohort[i].acc)/100), n=W.cohortN;
+    if(st&&st.firstTry!==null&&st.firstTry!==undefined){ n++; if(!st.firstTry) wrongN++; }
+    return {c, i, missPct:Math.round(100*wrongN/n), n};
+  });
+}
+function renderLecturer(){
+  const W=WEEKS[lectWk];
+  const rows=lecturerRows(lectWk);
+  const worst=rows.reduce((a,b)=>b.missPct>a.missPct?b:a,rows[0]);
+  const avgAcc=Math.round(rows.reduce((a,r)=>a+(100-r.missPct),0)/rows.length);
+  const completion=[87,84][lectWk];
+  $("#lect-tiles").innerHTML=`
+    <div class="tile"><div class="lbl">Revisit next class</div><div class="val" style="font-size:17px;line-height:1.3">${esc(worst.c.title)}</div><div class="sub">${worst.missPct}% missed it first try</div></div>
+    <div class="tile"><div class="lbl">Avg first-try accuracy</div><div class="val">${avgAcc}<span class="u">%</span></div><div class="sub">across ${rows.length} checkpoints</div></div>
+    <div class="tile"><div class="lbl">Students using checkpoints</div><div class="val">${completion}<span class="u">%</span></div><div class="sub">${W.cohortN + (ftStatsFor(lectWk).answered?1:0)} students · optional</div></div>`;
+
+  $("#viz-lecturer").innerHTML=`
+    <div class="viz-title">Missed on first attempt — Week ${W.week}</div>
+    <div class="viz-sub">Share of students answering incorrectly at each checkpoint (live — includes this demo session).</div>
+    ${rows.map(r=>`
+      <div class="bar-row" data-tip="${esc(r.c.title)}: ${r.missPct}% of ${r.n} students missed this first try. ${esc(W.cohort[r.i].wrong)}">
+        <div class="rl"><span>${esc(r.c.title)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${r.missPct}%"></div></div>
+        <div class="vv">${r.missPct}%</div>
+      </div>`).join("")}
+    <div class="baseline">0–100% of first attempts incorrect · higher = revisit in class</div>`;
+
+  $("#mc-list").innerHTML=rows.slice().sort((a,b)=>b.missPct-a.missPct).map(r=>`
+    <div class="mc-item">
+      <div class="pc">${r.missPct}%</div>
+      <div><b>${esc(r.c.title)} · checkpoint at ${fmt(r.c.cpTime)}</b>
+      <p>${esc(W.cohort[r.i].wrong)}</p></div>
+    </div>`).join("");
+
+  const sorted=rows.slice().sort((a,b)=>b.missPct-a.missPct);
+  const top2=sorted.slice(0,2);
+  $("#recap-lect").innerHTML=`
+    <p>The live version of the weekly digest — a one-glance summary of what the cohort needs revisited.</p>
+    <h4>Week ${W.week} at a glance</h4>
+    <ul>
+      <li><b>${W.cohortN + (ftStatsFor(lectWk).answered?1:0)}</b> students used checkpoints on the Week ${W.week} recording (<i>${esc(W.title)}</i>).</li>
+      <li>Average first-try accuracy: <b>${avgAcc}%</b> across ${rows.length} checkpoints.</li>
+      <li>Most missed concept: <b>${esc(worst.c.title)}</b> — ${worst.missPct}% missed it first try.</li>
+    </ul>
+    <h4>Revisit &amp; review next class</h4>
+    ${top2.map(r=>`<div class="note-item">
+      <button class="ts" data-wk="${lectWk}" data-seek="${r.c.start}" aria-label="Open Week ${W.week} at ${ariaTime(r.c.start)}: ${esc(r.c.title)}">▶ ${fmt(r.c.start)}</button>
+      <div class="tx"><b>${esc(r.c.title)} · ${r.missPct}% missed · checkpoint at ${fmt(r.c.cpTime)}</b>
+      <p>${esc(W.cohort[r.i].wrong)}</p></div>
+    </div>`).join("")}
+    <h4>Suggested plan</h4>
+    <ul>
+      <li>A 5-minute worked example on <b>${esc(worst.c.title)}</b>, addressing the misconception above directly.</li>
+      <li>A quick live poll re-asking the ${fmt(worst.c.cpTime)} checkpoint question to confirm the fix.</li>
+      <li>Point students at the ${fmt(worst.c.start)} timestamp so they can rewatch the explanation before next week.</li>
+    </ul>`;
+  wireWeekSeeks("#recap-lect");
+
+  $("#lect-email").innerHTML=`
+  <div class="email">
+    <div class="e-head">
+      <div><span class="k">From</span><span class="v">Cognivue &lt;digest@cognivue.app&gt;</span></div>
+      <div><span class="k">To</span><span class="v">Dr Elena Marsh &lt;e.marsh@curtin.edu.au&gt;</span></div>
+      <div><span class="k">Subject</span><span class="v">PHYS1001 Week ${W.week} checkpoint digest — 2 concepts need attention</span></div>
+    </div>
+    <div class="e-body">
+      <p>Hi Dr Marsh,</p>
+      <p>${W.cohortN} students used checkpoints on the Week ${W.week} recording (<i>${esc(W.title)}</i>). Average first-try accuracy was <b>${avgAcc}%</b>. Two concepts stood out:</p>
+      <ul>
+        ${top2.map(r=>`<li><b>${esc(r.c.title)}</b> (${fmt(r.c.cpTime)}) — ${r.missPct}% missed first try. ${esc(W.cohort[r.i].wrong)}</li>`).join("")}
+      </ul>
+      <h4>Suggested for next class</h4>
+      <ul>
+        <li>A 5-minute worked example on <b>${esc(worst.c.title)}</b>, addressing the misconception above directly.</li>
+        <li>A quick live poll re-asking the ${fmt(worst.c.cpTime)} checkpoint question to confirm the fix.</li>
+      </ul>
+      <p class="sig">Aggregated and anonymised — no individual student answers are shared. Reply STOP to pause weekly digests.</p>
+    </div>
+  </div>`;
+}
+/* ============================================================
+   Exports — download notes / copy emails as plain text
+   ============================================================ */
+function downloadText(filename,text){
+  const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+function notesText(){
+  if(!S.notes.length) return "";
+  let out="PHYS1001 — Checkpoint notes (Weeks 1–2)\nGenerated by Cognivue (demo)\n";
+  WEEKS.forEach((W,i)=>{
+    const wkNotes=S.notes.filter(n=>(n.wk||0)===i);
+    if(!wkNotes.length) return;
+    out+="\nWeek "+W.week+" — "+W.title+"\n"+"-".repeat(30)+"\n";
+    out+=wkNotes.map(n=>fmt(n.time)+" — "+n.title+"\n"+n.text).join("\n\n")+"\n";
+  });
+  return out;
+}
+function lecturerDigestText(wi){
+  const W=WEEKS[wi];
+  const rows=lecturerRows(wi);
+  const sorted=rows.slice().sort((a,b)=>b.missPct-a.missPct);
+  const worst=sorted[0];
+  const avgAcc=Math.round(rows.reduce((a,r)=>a+(100-r.missPct),0)/rows.length);
+  return "Subject: PHYS1001 Week "+W.week+" checkpoint digest\n\n"+
+    "Hi Dr Marsh,\n\n"+
+    W.cohortN+" students used checkpoints on the Week "+W.week+" recording ("+W.title+").\n"+
+    "Average first-try accuracy: "+avgAcc+"%.\n\n"+
+    "Missed on first attempt, by concept:\n"+
+    sorted.map(r=>"- "+r.c.title+" ("+fmt(r.c.cpTime)+"): "+r.missPct+"% missed first try. "+W.cohort[r.i].wrong).join("\n")+"\n\n"+
+    "Suggested for next class:\n"+
+    "- A 5-minute worked example on "+worst.c.title+", addressing the misconception directly.\n"+
+    "- A quick live poll re-asking the "+fmt(worst.c.cpTime)+" checkpoint question.\n\n"+
+    "Generated by Cognivue (demo). Aggregated and anonymised.";
+}
+$("#dl-notes").addEventListener("click",()=>{
+  const t=notesText();
+  if(!t){ toast("No notes yet — save a “Take Note” card from a checkpoint first."); return; }
+  downloadText("PHYS1001-checkpoint-notes.txt",t);
+  toast("Notes downloaded as a .txt file.");
+});
+$("#dl-digest").addEventListener("click",()=>{
+  downloadText("PHYS1001-week"+WEEKS[lectWk].week+"-lecturer-digest.txt",lecturerDigestText(lectWk));
+  toast("Week "+WEEKS[lectWk].week+" lecturer digest downloaded as a .txt file.");
+});
+/* ============================================================
+   Tooltip for chart rows
+   ============================================================ */
+(function(){
+  const tip=$("#tooltip");
+  document.addEventListener("pointerover",e=>{
+    const row=e.target.closest("[data-tip]");
+    if(!row){ tip.style.display="none"; return; }
+    tip.textContent=row.dataset.tip;
+    tip.style.display="block";
+  });
+  document.addEventListener("pointermove",e=>{
+    if(tip.style.display!=="block") return;
+    const pad=14;
+    let x=e.clientX+pad, y=e.clientY+pad;
+    const r=tip.getBoundingClientRect();
+    if(x+r.width>innerWidth-8) x=e.clientX-r.width-pad;
+    if(y+r.height>innerHeight-8) y=e.clientY-r.height-pad;
+    tip.style.left=x+"px"; tip.style.top=y+"px";
+  });
+  document.addEventListener("pointerout",e=>{
+    if(!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-tip]")) tip.style.display="none";
+  });
+})();
+
+/* ============================================================
+   Reset + welcome
+   ============================================================ */
+let resetArmed=false, resetTimer=null;
+$("#btn-reset").addEventListener("click",()=>{
+  if(!resetArmed){
+    resetArmed=true; toast("Click ↺ again to clear all demo data.");
+    clearTimeout(resetTimer); resetTimer=setTimeout(()=>resetArmed=false,4000);
+    return;
+  }
+  resetArmed=false;
+  const name=S.name;
+  S=defaultState(); S.name=name; S.started=true; save();
+  CUR=WEEKS[S.wk]; curSlide=-1; curCap=-1;
+  clearTimeout(P.cpTimer); P.modalOpen=false; P.reveal=false; $("#modal-root").innerHTML="";
+  P.t=0; P.lastConcept=-2; P.rearmed.clear(); pause(); seek(0);
+  renderRail(); toast("Demo data reset.");
+});
+
+function welcome(){
+  const root=$("#modal-root");
+  P.modalOpen=true;
+  root.innerHTML=`
+  <div class="modal-veil">
+    <div class="modal welcome" role="dialog" aria-modal="true" aria-label="Welcome">
+      <svg class="mark-big" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="6" width="26" height="17" rx="3" fill="none" stroke="var(--ink-2)" stroke-width="2"/>
+        <rect x="8" y="25" width="16" height="2.5" rx="1.25" fill="var(--ink-2)"/>
+        <rect x="11.5" y="10" width="9" height="9" rx="1.5" transform="rotate(45 16 14.5)" fill="var(--gold)"/>
+      </svg>
+      <h2>Cognivue</h2>
+      <p>You’re about to watch two simulated weekly recorded lectures, styled on Curtin’s Echo360 (EchoVideo) player, with the Cognivue add-on switched on. The AI has
+      scanned each recording and placed <b>5 concept checkpoints per lecture</b>. Answer them for points and instant
+      feedback — or skip any of them and just watch. Switch weeks any time with the recording cards above the player.</p>
+      <label for="w-name">Display name (for the leaderboard)</label>
+      <input id="w-name" type="text" maxlength="24" placeholder="e.g. Sam" value="${esc(S.name)}" autocomplete="off">
+      <div class="m-actions" style="margin-top:16px">
+        <button class="btn primary" id="w-go">Start the lecture ▸</button>
+      </div>
+    </div>
+  </div>`;
+  const go=()=>{
+    S.name=($("#w-name").value.trim()||"You").slice(0,24);
+    S.started=true; save();
+    $("#modal-root").innerHTML=""; P.modalOpen=false;
+    play(); toast("Welcome, "+S.name+" — checkpoint 1 arrives at "+fmt(CUR.concepts[0].cpTime)+".");
+  };
+  $("#w-go").addEventListener("click",go);
+  $("#w-name").addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+  $("#w-name").focus();
+}
+
+/* ============================================================
+   Boot
+   ============================================================ */
+$("#btn-cc").setAttribute("aria-pressed",String(S.ccOn));
+$("#btn-voice").setAttribute("aria-pressed",String(S.voiceOn));
+renderSlide(true); renderCaption(); updateTransport(); renderRail(); drawArc();
+requestAnimationFrame(t=>{ last=t; loop(t); });
+if(!S.started) welcome(); else pause();
+</script>
+</body>
+</html>
